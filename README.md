@@ -1,7 +1,26 @@
 # Selected-rank determinant verification
 
-This project checks the final comparison in the [selected-rank paper](https://github.com/kummahiih/python-lattice-filtration-equations/tree/c67df1e0bfd1c01d61d811017e65846248f4101f/paper/selected-rank).
-It uses [both editions of grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207)
+[Read the paper (PDF)](paper/selected-rank.pdf) · [Plain-English guide](paper/README.md) · [LaTeX source](paper/selected-rank.tex) · [References](paper/references.bib)
+
+**Why does the number of vectors matter?** The shortened Alpöge–Claude
+argument compares two estimates. One counts the short vectors we selected.
+The other counts every direction in the target space. If the counts differ,
+subtracting the estimates leaves a multiple of the main height.
+
+The paper shows that the selected vectors alone give a nonnegative bound
+after we account for denominators. Dividing this bound by the smaller
+count can only increase the quotient. That lets us compare the two
+estimates per selected vector and cancel the main height, whatever its sign.
+The [worked example](paper/README.md#two-vectors-in-three-dimensions)
+shows why two vectors in a plane suffice for this step.
+
+This repository checks that comparison in Lean. The argument still uses
+the arithmetic lower bound in Theorem C. It gives no independent proof of
+the Riemann hypothesis.
+
+## The comparison
+
+The verification uses [both editions of grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207)
 at `72fead102f663d5c7a407964a13dc0cf9d977207`, Lean 4.35.0 and
 Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 
@@ -109,6 +128,8 @@ Only a successful full job establishes the corresponding integration.
 ## Attribution
 
 The repository retains its [MIT license](LICENSE).
+The [paper and numerical checks](paper/) come from [the merged manuscript](https://github.com/kummahiih/python-lattice-filtration-equations/tree/446d8da62b1da19e95791797f989084d37c8a7a1/paper/selected-rank)
+under [the source project's MIT notice](licenses/paper-MIT.txt).
 The original scalar comparison, readable proof adapters, relative selection
 and the compact span argument draw on [the paper repository](https://github.com/kummahiih/python-lattice-filtration-equations/tree/c67df1e0bfd1c01d61d811017e65846248f4101f/research/upstream)
 under [its MIT notice](licenses/paper-MIT.txt). Here `Matrix.fromBlocks`
