@@ -1,0 +1,48 @@
+name: Full upstream checks
+on:
+  push:
+    branches: [main, verification/selected-rank]
+    paths:
+      - ".github/workflows/full.yml"
+      - "upstream-patches/**"
+      - "proofs/SelectedRank.lean"
+      - "proofs/CompactFloor.lean"
+      - "proofs/CompactIndex.lean"
+      - "proofs/Untwisted.lean"
+      - "proofs/RelativeIndex.lean"
+      - "proofs/Poincare.lean"
+      - "proofs/check-full.sh"
+      - "scripts/full.sh"
+      - "scripts/prepare.sh"
+      - "scripts/application.sh"
+      - "scripts/upstream.sh"
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [readable, compact, application]
+    env:
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/install-ci-lean.sh
+      - name: Fetch and verify the source revision
+        run: scripts/upstream.sh
+      - name: Build and replay the selected project
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          if [[ $PROJECT == application ]]; then
+            scripts/application.sh
+          else
+            scripts/full.sh "$PROJECT" "$RUNNER_TEMP/edited-$PROJECT"
+          fi

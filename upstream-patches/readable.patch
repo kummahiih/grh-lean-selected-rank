@@ -1,0 +1,225 @@
+diff --git a/src/New/Reduction/MainInequality.lean b/src/New/Reduction/MainInequality.lean
+index 97f83ab..cf10d03 100644
+--- a/src/New/Reduction/MainInequality.lean
++++ b/src/New/Reduction/MainInequality.lean
+@@ -1,5 +1,9 @@
+ import New.Determinant.Twist.LongForms
+ import New.Reduction.ShortAndEnough
++import New.SelectedRank
++import New.Untwisted
++
++-- Modified for the selected-rank comparison at upstream revision 72fead1.
+
+ /-!
+ # The main inequality
+@@ -11,9 +15,10 @@ family of `n ≤ dim` target forms, a bound `V` for the logarithm of the squared
+ (`TwistedLattice.CovolumeLe`) and a bound `δ` for its index (`TwistedLattice.IndexLe`). Up to
+ errors,
+
+-    mainAmount ≤ (V + 2 δ) / dim ≤ mainAmount - (n / dim) m rem,
++    mainAmount ≤ (V + 2 δ) / dim ≤ (V + 2 δ) / n ≤ mainAmount - m rem.
+
+-where the lower bound is Theorem C. The main amount cancels.
++The first inequality is Theorem C. The middle inequality uses the product formula on the
++independent untwisted family. The main amount cancels regardless of its sign.
+
+ Notions from other files:
+
+@@ -35,7 +40,7 @@ Notions from other files:
+   (`TwistedLattice.covolume_add_index_nonneg`) and the height of `Z(1) / Z(ξ_ι)`
+   (`heightLe_chainDeterminant_one_div`).
+ * Hadamard's bound for the covolume: `TwistedLattice.covolumeLe_of_normSqAt_le`.
+-* The sign of the main amount: `mainAmount_nonneg`.
++* Nonnegativity of the corrected bound on the same list: `TwistedLattice.untwisted_floor`.
+
+ ## What cancels, and where
+
+@@ -62,9 +67,8 @@ Notions from other files:
+ | index    | Theorems A (b), B | `20 log (1 + 2 b²) · f a log³ b`    |
+ | covolume | Theorem C         | `3 f a log⁴ b`                      |
+
+-The index enters twice, and the table shows the doubled amount. The family has `n ≥ dim / 2`
+-members, so `m rem` is at most twice the sum, and twice the sum is at most `f a log⁵ b`. The scales
+-are listed in `New.Reduction.Data.Sizes`.
++Only the doubled index needs the factor `dim / n ≤ 2`. The two other errors are
++already per selected form. The scales are listed in `New.Reduction.Data.Sizes`.
+
+ ## Relation to the literature
+
+@@ -127,32 +131,22 @@ theorem star_inequality {P : Parameters} (D : Data P) :
+     calc #t * finrank ℂ D.ramifiedSourceForms * (2 * D.errorUnit)
+         ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) * (2 * D.errorUnit) := by grw [ht_card]
+       _ = D.targetDim * indexPerDim := by ring
+-  -- Comparison: as `mainAmount + loss ≥ 0` and `n ≤ targetDim`, the terms `targetDim · mainAmount`
+-  -- cancel.
++  -- The empty modulus of the trivial twist is prime to every prime.
++  have h_allow (ι : PrimePadicIso) : D.targetLattice.IsAllowed ι.prime 1 := by
++    change Nat.Coprime ι.prime (1 : D.MFoldTwist).normQ
++    simp [toAutChar_one_and_toTwist_one_and_Q_one]
++  -- Use the same family and the same index certificate in the two lower bounds.
++  have h_gram : 0 ≤ n * logNormSq + 2 * (D.targetDim * indexPerDim) :=
++    TwistedLattice.untwisted_floor (L := D.targetLattice) (y := y)
++      (injective_lift_targetLattice (D := D) 1) h_allow h_indep h_index h_cov
+   have h_long :
+       D.targetDim * (D.mainAmount - 3 * loss) ≤ n * logNormSq + 2 * (D.targetDim * indexPerDim) :=
+-    integral_forms_long h_indep h_many h_index h_cov
+-  have h_loss_pos : 0 < loss := HasLogBound.pos D
+-  have h_main : n * (D.mainAmount + loss) ≤ D.targetDim * (D.mainAmount + loss) :=
+-    mul_le_mul_of_nonneg_right hn_le (add_nonneg D.mainAmount_nonneg h_loss_pos.le)
+-  let err : ℝ := 4 * loss + 2 * indexPerDim
+-  have h_both : n * (D.m * D.totalRemainder) ≤ D.targetDim * err := by
+-    simp only [logNormSq, err] at h_long ⊢
+-    linarith [h_long, h_main]
+-  -- Divide by `n ≥ targetDim / 2 > 0`.
+-  have h_half : (D.targetDim : ℝ) ≤ n * 2 := by
+-    have h_share : 4 / D.b ^ 2 ≤ 2⁻¹ := D.le_of_hasLogBound
+-    calc (D.targetDim : ℝ) = (1 - 2⁻¹) * D.targetDim * 2 := by ring
+-      _ ≤ (1 - 4 / D.b ^ 2) * D.targetDim * 2 := by grw [h_share]
+-      _ ≤ n * 2 := by grw [h_many]
+-  have hn_pos : (0 : ℝ) < n :=
+-    pos_of_mul_pos_left ((Nat.cast_pos.2 h_dim_pos).trans_le h_half) zero_le_two
+-  -- The errors are of smaller order than `f a log⁵ b`.
+-  have h_err : |2 * err| ≤ D.f * D.a * D.logB ^ 5 := D.le_of_hasLogBound
+-  refine le_of_mul_le_mul_left ?_ hn_pos
+-  calc n * (D.m * D.totalRemainder) ≤ D.targetDim * |err| := by grw [h_both, ← le_abs_self]
+-    _ ≤ n * 2 * |err| := by grw [h_half]
+-    _ = n * |2 * err| := by rw [abs_mul, Nat.abs_ofNat, mul_assoc]
+-    _ ≤ n * (D.f * D.a * D.logB ^ 5) := by grw [h_err]
++    integral_forms_long (D := D) h_indep h_many h_index h_cov
++  have h_share : 4 / D.b ^ 2 ≤ 2⁻¹ := D.le_of_hasLogBound
++  have h_err : 4 * loss + 4 * |indexPerDim| ≤ D.f * D.a * D.logB ^ 5 := D.le_of_hasLogBound
++  exact SelectedRank.finish (M := n) (D := D.targetDim) (q := 4 / D.b ^ 2)
++    (H := D.mainAmount) (E := loss) (r := D.m * D.totalRemainder)
++    (δ := D.targetDim * indexPerDim) (J := indexPerDim) (B := D.f * D.a * D.logB ^ 5)
++    (Nat.cast_pos.2 h_dim_pos) hn_le h_many h_share le_rfl h_gram h_long h_err
+
+ end New
+diff --git a/src/New/Reduction/PrimeSums.lean b/src/New/Reduction/PrimeSums.lean
+index 3151f03..dcf1191 100644
+--- a/src/New/Reduction/PrimeSums.lean
++++ b/src/New/Reduction/PrimeSums.lean
+@@ -1,13 +1,14 @@
+ import New.Reduction.Data.Sizes
+
++-- Modified for the selected-rank comparison at upstream revision 72fead1.
++
+ /-!
+ # Prime sums: main amount, expected value and total remainder
+
+ For admissible data `D` this file defines the main amount (`D.mainAmount`), the expected value
+ `s_main` (`D.mainPrimeSum`) and the total remainder `rem` (`D.totalRemainder`). It expresses the
+-total remainder through the remainders `R_q` of prime sums (`totalRemainder_eq`) and bounds `s_fin`,
+-`s_∞`, the direction amount and the main amount (`primeSum_le`, `jetSize_mem_Icc`,
+-`directionAmount_mem_Icc`, `le_mainAmount`). The modulus `q₀` is `P.q₀`.
++total remainder through the remainders `R_q` of prime sums (`totalRemainder_eq`) and bounds
++`s_∞` (`jetSize_mem_Icc`). The modulus `q₀` is `P.q₀`.
+
+ Notions from other files:
+ * `lambdaKResidueClass d q n` is `Λ_K(n) = Λ(n) (1 - chiK d n)` if `n ≡ 1` modulo `q`, and `0`
+@@ -181,53 +182,6 @@ lemma totalRemainder_eq :
+   rw [totalRemainder, sum_sub_distrib, sum_const, nsmul_eq_mul, sum_aPlaces_primeSum,
+     card_aPlaces_mul_mainPrimeSum, add_sub_cancel_right]
+
+-/-- For `0 ≤ y ≤ a = D.a`, `n ≥ 1` and a place `σ` (an element of `D.Φ`) of weight
+-`κ(σ) = D.weight σ`, the term `Λ_K(n) (y / n - κ(σ))₊` is at most `2 y Λ(n) / n` for `n` up to the
+-cut-off `x₁ = D.x₁`, and at most `0` for `n > x₁` because `κ(σ) ≥ a / x₁`. -/
+-lemma lambdaKResidueClass_mul_posPart_le_ite {y : ℝ} (hy : 0 ≤ y) (hya : y ≤ D.a) (σ : D.Φ) {n : ℕ}
+-    (hn : 0 < n) :
+-    lambdaKResidueClass P.d 1 n * (y / n - D.weight σ : ℝ)⁺ ≤
+-      if n ∈ Ioc 0 ⌊D.x₁⌋₊ then 2 * y * (ArithmeticFunction.vonMangoldt n / n) else 0 := by
+-  split_ifs with h_mem
+-  · have h_part : (y / n - D.weight σ : ℝ)⁺ ≤ y / n :=
+-      sup_le (sub_le_self _ (Nat.cast_nonneg _)) (by positivity)
+-    calc _ ≤ 2 * ArithmeticFunction.vonMangoldt n * (y / n) :=
+-          mul_le_mul (lambdaKResidueClass_le_two_mul_vonMangoldt n) h_part (posPart_nonneg _)
+-            (by positivity)
+-      _ = 2 * y * (ArithmeticFunction.vonMangoldt n / n) := by ring
+-  · have hxn : D.x₁ ≤ n := (Nat.lt_of_floor_lt (by simpa [hn] using h_mem)).le
+-    have h_le : y / n ≤ D.weight σ :=
+-      calc y / n ≤ D.a / D.x₁ := by gcongr
+-        _ ≤ D.weight σ := (D.weight_mem_Icc σ).1
+-    rw [posPart_eq_zero.2 (sub_nonpos.2 h_le), mul_zero]
+-
+-/-- For `0 ≤ y ≤ a = D.a` and every place `τ` (an element of `D.Φ`) the prime sum `s_fin(y,
+-τ) = ∑_{1 ≤ n ≤ a} Λ_K(n) (y / n - κ(-n τ))₊` is at most `4 y log x₁`, as only `n ≤ x₁` count. -/
+-lemma primeSum_le {y : ℝ} (hy : 0 ≤ y) (hya : y ≤ D.a) (τ : D.Φ) :
+-    D.primeSum y τ ≤ 4 * y * D.logX₁ := by
+-  have h_log : log ⌊D.x₁⌋₊ ≤ D.logX₁ :=
+-    (log_le_iff_le_exp (mod_cast Nat.floor_pos.2 (D.le_of_hasLogBound : 1 ≤ D.x₁))).2
+-      (Nat.floor_le (exp_nonneg _))
+-  calc D.primeSum y τ
+-      ≤ ∑ n ∈ Icc 1 D.a,
+-          if n ∈ Ioc 0 ⌊D.x₁⌋₊ then 2 * y * (ArithmeticFunction.vonMangoldt n / n) else 0 :=
+-        sum_le_sum fun n hn ↦ D.lambdaKResidueClass_mul_posPart_le_ite hy hya _ (mem_Icc.1 hn).1
+-    _ ≤ ∑ n ∈ Ioc 0 ⌊D.x₁⌋₊, 2 * y * (ArithmeticFunction.vonMangoldt n / n) := by
+-        rw [sum_ite_mem]
+-        exact sum_le_sum_of_subset_of_nonneg inter_subset_right fun n _ _ ↦ by positivity
+-    _ ≤ 2 * y * (2 * D.logX₁) := by grw [← mul_sum, sum_vonMangoldt_div_le, h_log]
+-    _ = 4 * y * D.logX₁ := by ring
+-
+-/-- For `0 ≤ y ≤ a` and every place `τ` the prime sum `D.primeSum y τ = ∑_{1 ≤ n ≤ a} Λ_K(n)
+-(y / n - κ(-n τ))₊` lies between `0` and `y log b`. -/
+-lemma primeSum_mem_Icc {y : ℝ} (hy : 0 ≤ y) (hya : y ≤ D.a) (τ : D.Φ) :
+-    D.primeSum y τ ∈ Set.Icc 0 (y * D.logB) := by
+-  have h_scale : 4 * D.logX₁ ≤ D.logB := D.le_of_hasLogBound
+-  refine ⟨sum_nonneg fun n _ ↦ mul_nonneg (lambdaKResidueClass_nonneg P.d 1 n) (posPart_nonneg _),
+-    ?_⟩
+-  grw [D.primeSum_le hy hya, ← h_scale]
+-  linarith
+-
+ /-- For an integer `y ≤ a` the quantity `s_∞(y) = D.jetSize y = log y! + y log (M / Ω)` satisfies
+ `20 y log b ≤ s_∞(y) ≤ 25 y log b`. Here `M = D.M = p₀ p₁` is the principal level, a product of two
+ primes in `[b¹⁰, b¹¹]`, `Ω = P.bigOmega D.towerExp = exp (γ - Re L'/L(1, χ_K)) 2π / rd_E` with `γ`
+@@ -248,52 +202,6 @@ lemma jetSize_mem_Icc {y : ℕ} (hya : y ≤ D.a) :
+   rw [jetSize]
+   constructor <;> linarith [log_natCast_nonneg y.factorial]
+
+-/-- For a place `τ` of weight `y = D.weight τ`, the difference `s_∞(y) - s_fin(y, τ)` lies between
+-`y log b` and `25 y log b`. -/
+-lemma jetSize_sub_primeSum_mem_Icc (τ : D.Φ) :
+-    D.jetSize (D.weight τ) - D.primeSum (D.weight τ) τ ∈
+-      Set.Icc (D.weight τ * D.logB) (25 * D.weight τ * D.logB) := by
+-  have hκa : (D.weight τ : ℝ) ≤ D.a := D.le_of_hasLogBound
+-  obtain ⟨h_jet_lower, h_jet_upper⟩ : D.jetSize (D.weight τ) ∈
+-      Set.Icc (20 * D.weight τ * D.logB) (25 * D.weight τ * D.logB) :=
+-    D.jetSize_mem_Icc (mod_cast hκa)
+-  obtain ⟨h_prime_lower, h_prime_upper⟩ :
+-      D.primeSum (D.weight τ) τ ∈ Set.Icc 0 (D.weight τ * D.logB) :=
+-    D.primeSum_mem_Icc (Nat.cast_nonneg _) hκa τ
+-  constructor <;> linarith
+-
+-/-- The direction amount `D.directionAmount = ∑_τ (s_∞(κ(τ)) - s_fin(κ(τ), τ))`, summed over all `f`
+-places with weights `κ`, lies between `b #Φ_a` and `25 f b log b`. -/
+-lemma directionAmount_mem_Icc :
+-    D.directionAmount ∈ Set.Icc (D.b * #D.aPlaces) (25 * D.f * D.b * D.logB) := by
+-  have h_log : 0 ≤ D.logB := (HasLogBound.pos D).le
+-  constructor
+-  · -- On the `b`-places `κ = b`, and there are at least `#Φ_a / log b` of them.
+-    calc D.b * #D.aPlaces ≤ D.b * (#D.bPlaces * D.logB) := by
+-          grw [card_aPlaces, D.towerDeg_le_card_bPlaces_mul]
+-      _ = ∑ τ ∈ D.bPlaces, D.weight τ * D.logB := by
+-        simp +contextual [D.weight_eq, ← D.exp_logB, mul_left_comm]
+-      _ ≤ ∑ τ : D.Φ, D.weight τ * D.logB := sum_le_univ_sum_of_nonneg fun τ ↦ by positivity
+-      _ ≤ D.directionAmount := sum_le_sum fun τ _ ↦ (D.jetSize_sub_primeSum_mem_Icc τ).1
+-  · calc D.directionAmount ≤ ∑ τ : D.Φ, 25 * D.weight τ * D.logB :=
+-          sum_le_sum fun τ _ ↦ (D.jetSize_sub_primeSum_mem_Icc τ).2
+-      _ ≤ ∑ _τ : D.Φ, 25 * D.b * D.logB := by
+-          gcongr with τ
+-          exact D.weight_le_b τ
+-      _ = 25 * D.f * D.b * D.logB := by simp [mul_assoc, mul_left_comm]
+-
+-/-- The main amount `m k ∑_τ (s_∞(κ(τ)) - s_fin(κ(τ), τ))` is at least `x⁴ f a`. Here
+-`m ∈ [√x, 2 √x]` is the number of theta lifts, `k = r + 1 - m` is the rank of the source
+-(`r ∈ [x⁵, 3 x⁵]` that of the target), `x` is the first cut-off, `b` is the weight on `D.bPlaces`
+-and `a = x b`. -/
+-lemma le_mainAmount : D.x ^ 4 * D.f * D.a ≤ D.mainAmount := by
+-  -- The first step is an inequality between products of the parameters, compared by logarithms.
+-  calc D.x ^ 4 * D.f * D.a ≤ D.m * D.k * (D.b * towerDeg D.towerExp) := D.le_of_hasLogBound
+-    _ ≤ D.mainAmount := by grw [mainAmount, ← D.card_aPlaces, D.directionAmount_mem_Icc.1]
+-
+-/-- The main amount `D.mainAmount` is nonnegative. -/
+-lemma mainAmount_nonneg : 0 ≤ D.mainAmount := le_trans (by positivity) D.le_mainAmount
+-
+ end Data
+
+ end New

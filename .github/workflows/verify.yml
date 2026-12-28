@@ -1,0 +1,41 @@
+name: Selected-rank verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  scalar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/install-ci-lean.sh
+      - run: lake exe cache get Mathlib.Analysis.SpecialFunctions.Pow.Real
+      - run: scripts/check-scalars.sh
+
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [readable, compact, reserve]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/install-ci-lean.sh
+      - name: Check isolated source replacement
+        if: matrix.edition != 'reserve'
+        env:
+          EDITION: ${{ matrix.edition }}
+        run: scripts/prepare.sh "$EDITION" "$RUNNER_TEMP/patch-test"
+      - name: Compile reduced imports and replay proofs
+        env:
+          EDITION: ${{ matrix.edition }}
+        run: scripts/replay.sh "$EDITION"
