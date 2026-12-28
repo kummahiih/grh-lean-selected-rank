@@ -1,10 +1,15 @@
 # Why the main height cancels
 
-[Paper (9 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Lean checks](../README.md#reproduce-the-short-checks)
+[Paper (13 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Lean checks](../README.md#reproduce-the-short-checks)
 
 *Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument*
 
-Pauli Rikula · Research draft, 28 December 2026
+Pauli Rikula · Research draft, 29 December 2026
+
+The first four pages follow a calculation from the ordered prime sieve
+to a bound on a sum over primes. To follow the mathematics, [start with
+row 3](#start-with-the-ordered-sieve). To see the scalar step directly,
+[skip to the cancellation](#the-cancellation-in-one-line).
 
 The goal is to bound an error in a weighted sum over primes. Call that error
 $r$. Two estimates contain the same quantity $H$, called the **main
@@ -20,9 +25,76 @@ Dividing a nonnegative number by two gives at least as much as dividing it
 by three. That small observation lets us compare the estimates at the same
 scale.
 
+## Start with the ordered sieve
+
+Work with the labels 1 through 12. Draw arrows from 2 to its larger
+multiples, then do the same for 3. The first prime to reach a target
+keeps it. The fixed arrows from 1 play no part in this calculation.
+
+| Row | Before pruning | Reached earlier | Keep |
+| --- | --- | --- | --- |
+| 2 | 4, 6, 8, 10, 12 | none | 4, 6, 8, 10, 12 |
+| 3 | 6, 9, 12 | 6, 12 | **9** |
+
+The **category equation** asks what row 3 should keep. Let $A$ and $B$
+be the two original rows and $X$ a proposed answer. For now each term
+has labels on both sides and no arrows. With these terms, plus means
+union and minus means set difference. The right side has no labels.
+
+```math
+(X-B)+(X-(X-A))+(B-(A+X))=C(\varnothing).
+```
+
+Read the three terms from left to right.
+
+1. Does $X$ include anything outside row 3?
+2. Does $X$ repeat anything row 2 already claimed?
+3. Is there anything in row 3 that neither row 2 nor $X$ covers?
+
+All three answers must be no. Trying 6 repeats 6 and misses 9. Keeping
+only 9 works. In the product `C(3) * C(9)` the star draws the arrow
+from 3 to 9. The [executable equation](https://github.com/kummahiih/python-lattice-filtration-equations/blob/68d486a4e0ec916dd7d27cc46d583eae30457b02/paper/selected-rank/README.md#run-the-category-equation)
+checks every possible choice on the twelve labels.
+
+## When different labels give the same direction
+
+Give each label its own axis. Row 2 spans five axes, so row 3 increases
+the rank from five to six. Go back to the end of row 2. Suppose we are
+offered $e_9$ and $e_9+e_6$. Both lie outside the span of row 2.
+That span already contains their difference $e_6$. Either one
+gives us everything new in the row.
+
+This explains the **quotient space** in the proof. Two vectors count
+as the same there if their difference lies in the old span. Choose
+vectors from the row whose classes form a basis of that row’s image in
+the quotient. These vectors cover all the new directions that row can
+supply. We keep the original short vectors. In the RH argument each
+translate offers a row of forms.
+Section 9 shows how an average overlap can identify a useful row even
+when we cannot list all the overlaps.
+
+## Why keep the repeated entries?
+
+Page 2 shifts six sieve sites around a circle of 150 positions. Each
+step adds 30, which preserves divisibility by 2, 3 and 5. The five rows
+contribute 6, 6, 5, 4 and 4 new sites. That makes **25 distinct sites
+in 30 entries**.
+
+Give each entry its own coordinate. For every site put a 1 wherever
+it occurs and zeros elsewhere. Site 5 occurs twice, so its vector has
+squared length two. Different sites use disjoint entries. This gives
+twenty perpendicular vectors of squared length one and five more of
+squared length two. Their squared volume is $1^{20}2^5=32$.
+
+We could already measure that volume with five ambient directions
+missing. The next question is what happens when the coordinates have
+denominators.
+
 ## Two vectors in three dimensions
 
-Take the ordinary integer grid in three dimensions and choose
+The sites 27 and 75 each occur once. Call their unit vectors $u$ and
+$v$. Deliberately introduce fractions. Using just these two axes and
+one unused axis, we can write the same example in three dimensions.
 
 $$
 y_1=(1/2,0,0),\qquad y_2=(1/2,1/3,0).
@@ -34,6 +106,22 @@ with base $1/2$ and height $1/3$, so its area is $1/6$.
 The **Gram matrix** is a table of dot products. Entry $(i,j)$ is the
 dot product of vectors $i$ and $j$. For these two vectors its determinant
 is the square of the area, $1/36$. The logarithm of this determinant is negative.
+
+**How much does the second vector cost?** Start with the integer grid
+$L$. Adding $y_1$ gives a larger grid $E'$ with two classes modulo $L$.
+Adding $y_2$ gives $F'$. The second vector alone has denominator six.
+But $y_2-y_1=v/3$, so only three classes are needed over $E'$. The
+category expression for the two paths is
+
+```text
+C(L) * C(E') * C(F') + C(L) * C(F')
+```
+
+The first path enlarges the grid in two steps. The second does it in one.
+The actual inclusions in the paper show that both ways give the same
+map. Counting classes gives $2\cdot3=6$. The drawing by itself cannot
+tell us the index. Changing thirds to fifths leaves the same arrows
+and raises the index to ten.
 
 Now clear the denominators. The vectors $2y_1$ and $3(y_2-y_1)$ are the two
 unit coordinate vectors in the plane. The change multiplies the area by
@@ -66,8 +154,10 @@ embedding for the second input and its complex conjugate for the first.
 Both use the same cost limit at that prime. Summed over the primes,
 the two costs together are at most $2\delta$.
 
-Section 3 uses the volume bound at every complex embedding to show that
-the Gram determinant is algebraic and to bound all its conjugates. The
+Section 3 bounds the absolute value of the determinant after **every**
+field automorphism of the complex numbers. A transcendental number
+could be moved to arbitrarily large multiples of itself. This uniform
+bound therefore forces the determinant to be algebraic. The
 **product formula** says that the logarithms of the absolute values of a
 nonzero algebraic number, with the usual weights, sum to zero over all
 places. Here the complex estimates contribute at most $V$ after averaging,
@@ -131,9 +221,9 @@ proof of the Riemann hypothesis.
 | Can the completion cost be improved from these inputs alone? | [Sharpness.lean](../proofs/Sharpness.lean) |
 | Which assumptions remain? | [Verification scope](../README.md#what-the-proof-checks-cover) and [full upstream checks](../README.md#full-upstream-checks) |
 
-The PDF records the checks available when the draft was written. Later
-checks in this repository replay more of the determinant proofs with
-reduced imports. The [51 axiom reports](../results/lean.txt) describe the
+Section 8 distinguishes the written proofs from the Lean checks. The sieve
+examples use exact Python calculations. The determinant proofs in this
+repository use reduced imports. The [51 axiom reports](../results/lean.txt) describe the
 named declarations. The arithmetic assumptions are visible in their
 statements. Full builds test whether the replacements work in the complete
 upstream projects.
@@ -141,8 +231,9 @@ upstream projects.
 ## Reproduce the examples and the PDF
 
 Run the following from the repository root. The [calculation script](verify.py)
-uses only the Python standard library. It checks the plane example and
-finite sets of scalar and selection cases. The general proofs are in the paper.
+uses the standard library of Python 3.10 or later. It checks the sieve
+equation, five shifts, inclusion triangle, plane example and finite sets of
+scalar and selection cases. The general proofs are in the paper.
 
 ```bash
 cd paper
@@ -161,7 +252,7 @@ echo "$out/selected-rank.pdf"
 ```
 
 The PDF, source, bibliography, calculation script and [expected output](expected-output.txt)
-are unchanged copies from [the merged manuscript at 446d8da](https://github.com/kummahiih/python-lattice-filtration-equations/tree/446d8da62b1da19e95791797f989084d37c8a7a1/paper/selected-rank).
-The [original review notes](https://github.com/kummahiih/python-lattice-filtration-equations/blob/446d8da62b1da19e95791797f989084d37c8a7a1/paper/selected-rank/review.md)
+are unchanged copies from [the revised manuscript at 68d486a](https://github.com/kummahiih/python-lattice-filtration-equations/tree/68d486a4e0ec916dd7d27cc46d583eae30457b02/paper/selected-rank).
+The [review notes](https://github.com/kummahiih/python-lattice-filtration-equations/blob/68d486a4e0ec916dd7d27cc46d583eae30457b02/paper/selected-rank/review.md)
 describe the AI-assisted preparation and review of this draft. See the
 [source license](../licenses/paper-MIT.txt).
