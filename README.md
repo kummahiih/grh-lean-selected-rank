@@ -6,8 +6,9 @@ at `72fead102f663d5c7a407964a13dc0cf9d977207`, Lean 4.35.0 and
 Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 
 Write $M$ for the selected rank, $D$ for the target dimension and
-$W=V+2\delta$ for the corrected logarithmic bound. For $0<M\le D$,
-the product formula on the selected family gives $0\le W$. Thus
+$W=V+2\delta$ for the corrected logarithmic bound. For $0\lt M\le D$,
+the product formula on the independent family, with the integral pairing
+and index conditions below, gives $0\le W$. Thus
 $D(H-A)\le W$ implies $M(H-A)\le W$ by multiplication by $M/D$.
 Combining this with $V\le M(H-r+E)$ cancels $H$ regardless of its sign.
 More generally, allow any real cost $K$ per missing direction and assume
@@ -38,20 +39,20 @@ scripts/replay.sh reserve
 
 | Check | What Lean proves | What remains an input |
 | --- | --- | --- |
-| [Scalars](proofs/Bounds.lean) | The sharp completion cost, the two original constants $124E$ and $64E$, and the target $(\log b)^2 E_0$ when $\log b\ge128$, $E=E_0\log b$. | Rank, index, length and determinant inequalities. The $8E$ corollary assumes the quantitative earlier stopping estimates. |
-| [Readable](proofs/ReadableBound.lean) | The Gram bound with [injectivity on the selected span](proofs/SpanFloor.lean), then $124E$ and $fa(\log b)^5$. The relative selection theorem also returns a family with $\delta\le6ME$ and $r\le16E$. | The original comparison takes a selected family with its length and index certificates. The stronger theorem uses spread, a large source subspace, a price per translate and short spanning vectors. Both require the trivial lift conditions and Theorem C. |
+| [Scalars](proofs/Bounds.lean) | The sharp completion cost. The original index estimates give $124E$ and $64E$, hence the target $(\log b)^2 E_0$ when $b\gt0$, $\log b\ge128$ and $E_0\ge0$. | Rank, index, length and determinant inequalities. The $8E$ corollary assumes the quantitative earlier stopping estimates. |
+| [Readable](proofs/ReadableBound.lean) | The Gram bound with [injectivity on the selected span](proofs/SpanFloor.lean), then $124E$ and $fa(\log b)^5$. The relative selection theorem also returns a family with $\delta\le6ME$ and $r\le16E$. | The original comparison takes a selected family with its length and index certificates. The stronger theorem uses a nonzero source, spread, a large source subspace, a price per translate, short spanning vectors and global injectivity of the trivial lift. Both require admissibility of that lift and Theorem C. |
 | [Compact](proofs/CompactBound.lean) | Conjugate determinant control, transfer of clearing matrices at the trivial twist, the corrected lower bound, then $64E$ and the target. | The spaces and lattice are abstract. The hypotheses include the original rank and index estimates, injectivity, trivial level, integral pairing, mixed block positivity, diagonal covolume bounds and Theorem C. |
-| [Compact selection](proofs/CompactReserve.lean) | The original stopping rank and a bound on the number of translates times source dimension by $5M\log(1+\eta^{-1})$, using concavity of the logarithm. | Spread. Here $M$ is the dimension of the selected sum of ranges. Converting that cost to a lattice index requires a separate certificate. |
+| [Compact selection](proofs/CompactReserve.lean) | The original stopping rank and a bound on the number of translates times source dimension by $5M\log(1+\eta^{-1})$, using concavity of the logarithm. | Spread with $\eta\gt 0$ and a nonzero source. Here $M$ is the dimension of the selected sum of ranges. Converting that cost to a lattice index requires a separate certificate. |
 
 [SelectedRank.lean](proofs/SelectedRank.lean) contains the comparison.
 [Sharpness.lean](proofs/Sharpness.lean) gives the slack identity and
-a necessary and sufficient scalar budget for signed $K$. With $M<D$
+a necessary and sufficient scalar budget for signed $K$. With $M\lt D$
 and the Gram bound omitted, the remainder can exceed any prescribed number.
 
 ## What the proof checks cover
 
 The [local transcript](results/lean.txt) records the kernel replays and
-axiom lists. The [short workflow](.github/workflows/verify.yml) reruns
+axiom lists. All 51 reports matched the [GitHub run on 28b80e3](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52398263379). The [short workflow](.github/workflows/verify.yml) reruns
 the checks and tests both source patches. Each named report must be
 present. [The checker](scripts/check-axioms.py) accepts only
 `propext`, `Classical.choice` and `Quot.sound`. An explicit hypothesis
@@ -90,8 +91,10 @@ The [readable patch](upstream-patches/readable.patch) removes seven
 sign lemmas and retains `jetSize_mem_Icc`. The [compact patch](upstream-patches/compact.patch)
 removes `abs_mainHeight_add_remainder_le`. Each replaces the final
 comparison in an isolated copy, keeps A, B and C, and leaves the public
-statements and top-level files unchanged. To test just the source edits,
-use `scripts/prepare.sh` with the same arguments and a fresh destination.
+statements and top-level files unchanged. The replacements use
+`SelectedRank.finish` with the upstream scale bounds. The separate
+reduced checks derive the numerical bounds $124E$ and $64E$.
+To test just the source edits, use `scripts/prepare.sh` with the same arguments and a fresh destination.
 
 The two full builds run Lake through `Main`, replay selected modules and
 inspect the axiom lists of the modified argument and the five public
