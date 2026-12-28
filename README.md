@@ -2,6 +2,13 @@
 
 [Read the paper (PDF)](paper/selected-rank.pdf) · [Plain-English guide](paper/README.md) · [LaTeX source](paper/selected-rank.tex) · [References](paper/references.bib)
 
+**Start with the [ordered sieve and category equation](paper/README.md#start-with-the-ordered-sieve).**
+Row 3 points to 6, 9 and 12. Row 2 already reached 6 and 12, so only 9
+is new. The first four pages of the paper follow this question from
+labels to independent directions and then to the cost of clearing
+denominators. Section 9 explains how the arithmetic proof finds a row
+that adds enough directions.
+
 **Why does the number of vectors matter?** The shortened Alpöge–Claude
 argument compares two estimates. One counts the short vectors we selected.
 The other counts every direction in the target space. If the counts differ,
@@ -128,7 +135,7 @@ Only a successful full job establishes the corresponding integration.
 ## Attribution
 
 The repository retains its [MIT license](LICENSE).
-The [paper and numerical checks](paper/) come from [the merged manuscript](https://github.com/kummahiih/python-lattice-filtration-equations/tree/446d8da62b1da19e95791797f989084d37c8a7a1/paper/selected-rank)
+The [paper and numerical checks](paper/) come from [the revised manuscript](https://github.com/kummahiih/python-lattice-filtration-equations/tree/68d486a4e0ec916dd7d27cc46d583eae30457b02/paper/selected-rank)
 under [the source project's MIT notice](licenses/paper-MIT.txt).
 The original scalar comparison, readable proof adapters, relative selection
 and the compact span argument draw on [the paper repository](https://github.com/kummahiih/python-lattice-filtration-equations/tree/c67df1e0bfd1c01d61d811017e65846248f4101f/research/upstream)
