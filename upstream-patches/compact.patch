@@ -1,0 +1,172 @@
+diff --git a/src/New/Endgame/LongForms.lean b/src/New/Endgame/LongForms.lean
+index 9eff36c..d52c5bc 100644
+--- a/src/New/Endgame/LongForms.lean
++++ b/src/New/Endgame/LongForms.lean
+@@ -1,3 +1,4 @@
++import New.CompactIndex
+ import New.Exchange.CrudeRows
+ import New.Endgame.ShortAndEnough
+ import New.Selmer.FitTwistsExist
+@@ -6,7 +7,9 @@ import New.Rows.LiftVolumeHeight
+ /-! Part of: The inequality (⋆): upper bound for weighted non-split primes (see New.Main).
+
+ This file: Theorem C (`Data.integral_forms_long`: a lower bound for the covolume of the lifts of an
+-almost spanning family of small index), and the family given by Theorems A and B. -/
++almost spanning family of small index), and the family given by Theorems A and B.
++
++Modified for the selected-rank comparison to include the untwisted lower bound. -/
+
+ open Finset LinearMap Real Submodule LevelPlaces.LevelForm
+
+@@ -31,6 +34,21 @@ lemma Data.heightLe_volume_ratio_sq {θ} (o : D.IsFitFamily θ) : HeightLe (2 *
+   exact ((lifts.pow 2).mul (consts.pow D.rowDim)).mono (by grind) fun ι ↦
+     (congrArg (‖ι.2 ·‖) (by simp [vol, mul_pow, div_pow, ← pow_mul]; ring)).le
+
++include i I hV in
++/-- The selected rows alone give a nonnegative corrected bound.
++The height comparison uses the trivial twist at every prime and no completion. -/
++lemma Data.selected_floor : 0 ≤ V + 2 * δ := by
++  obtain ⟨e, he, carry⟩ := I
++  have inj : Function.Injective (D.Θ 1) :=
++    (D.iotaAtLevel_injective 1).comp D.rows.injective_subtype
++  refine compact_index_floor (D.Θ 1) inj i (fun _ ↦ norm_map_det_gram_le hV) he
++    (fun {l} [Fact l.Prime] j ↦ integralForms j) (fun ι j _ a _ b ↦ ?_)
++    (fun l _ j ↦ carry l j (1 : D.MFoldTwist) ?_)
++  · simpa using (norm_inner_le_one _ _ ⟨j⟩
++      (fun g ↦ by erw [D.classAut_eq_bot_of_le_chosenLevel (Subgroup.map_mono fun _ h ↦
++      funext fun _ ↦ (h (.inl _) ⟨⟩).2) (by bound [D.card_Y_le .refl])]) a b :)
++  · simp [Data.TameChar.levelNorm, Data.twist_one_spec]
++
+ include i hn I hV
+
+ /-- Let y be n ≥ (1 − 4/b²)·dim(rows) independent rows of index ≤ δ whose untwisted lifts have
+diff --git a/src/New/Endgame/ShortAndEnough.lean b/src/New/Endgame/ShortAndEnough.lean
+index b99eea0..a374911 100644
+--- a/src/New/Endgame/ShortAndEnough.lean
++++ b/src/New/Endgame/ShortAndEnough.lean
+@@ -10,6 +10,8 @@ error.
+
+ Part of: The inequality (⋆): upper bound for weighted non-split primes (see New.Main).
+
++Modified for the selected-rank comparison to omit the crude absolute bound.
++
+ This file: Theorem A (`Data.short_forms`: projected Poincaré series of integral forms have small
+ lifts and small index), Theorem B (`Data.enough_forms`: few translates nearly span), the remainder
+ as prime sums. N itself is `Data.N` (New.Seesaw.IndexTypes). -/
+@@ -69,18 +71,6 @@ lemma Data.heightPerRow_le : D.heightPerRow ≤ D.mainHeight - D.m * D.remainder
+     _ = _ + #D.tops * (D.m * (1 + log D.a / 2) + D.a * (G + 15 / 2 * D.logB)) := by ring
+     _ ≤ _ := add_le_add_right D.le_of_hasLogBound _
+
+-/-- Crude bound: |h_main| + m·|rem| ≤ b² x⁹⁹, with h_main = `Data.mainHeight` and rem =
+-`Data.remainder`. -/
+-lemma Data.abs_mainHeight_add_remainder_le : |D.mainHeight| + D.m * |D.remainder| ≤
+-  D.b ^ 2 * D.x ^ 99 := by
+-  have := D.hasLogUpper_of_abs_le (by grind [c, sum_nonneg] : |chowlaSelbergConst P.d| ≤ P.c)
+-  -- `|λ(ν)| ≤ 2ν` bounds the asks
+-  have {σ y l} [h : D.HasLogUpper (D.a * (2 * y)) l] : D.HasLogUpper (D.primeSum y σ) l :=
+-    ⟨h.1.trans' (by grw [primeSum, abs_sum_le_sum_abs, sum_le_card_nsmul _ _ |2 *
+-    y|] <;> simp [posPart, abs_of_nonneg]; grw [(lambdaClass_nonneg_and_abs_le ..).2,
+-    ← nominalWeight_nonneg, le_abs_self y]; simp_all [field])⟩
+-  simpa [mainHeight, dirCost, remainder, mainAsk, jetSize] using D.le_of_hasLogBound
+-
+ /-- The remainder in terms of prime sums: rem = a·(#thick·(R_{N₀}(x) − R_{N₀}(x₁)) +
+ #tops·R₁(x₁)), where R_M = `primeError` and #thick, #tops count the thick places and the tops. -/
+ lemma Data.remainder_eq : D.remainder = D.a * (#D.thick *
+diff --git a/src/New/Main.lean b/src/New/Main.lean
+index 198ed5b..c8b135c 100644
+--- a/src/New/Main.lean
++++ b/src/New/Main.lean
+@@ -1,6 +1,7 @@
+ import Statements
+ import New.Data.DataExist
+ import New.Endgame.LongForms
++import New.SelectedRank
+
+ /-! The inequality (⋆), an upper bound for weighted non-split primes. For admissible data with
+ scales x and x₁, the product formula and height bounds for twisted volumes show that the normalised
+@@ -19,6 +20,8 @@ hypothesis and its generalisation and the final result of the argument. Related
+ Counting points on curves over finite fields, Sém. Bourbaki 430, 1973; Weil, Sur les courbes
+ algébriques, 1948.
+
++Modified for the selected-rank comparison.
++
+ This file: The inequality (⋆) from Theorems A to C; the one-sided bound; GRH. Zeros lie on the
+ critical line, given non-vanishing right of one half. -/
+
+@@ -36,7 +39,9 @@ the dimension of the target
+ lifts at all conjugates (`covolumeSq`) and let `δ` bound the logarithm of the index (`IndexLe`). Up
+ to errors, for the family of `exists_family_covolumeSq_le`,
+
+-    h_main  ≤  (V + 2 δ) / rowDim  ≤  h_main - m remainder.
++    h_main  ≤  (V + 2 δ) / rowDim  ≤  (V + 2 δ) / n  ≤  h_main - m remainder.
++
++Here n is the selected rank. The middle inequality uses the untwisted Gram determinant.
+
+ Inputs (name, module, content).
+
+@@ -46,7 +51,9 @@ Upper bound:
+ * `heightPerRow_le` (`New.Endgame.ShortAndEnough`): the level `N` pays the excess of the `m` lifts
+ * `exists_family_covolumeSq_le` (`New.Endgame.LongForms`): A and B together
+
+-Lower bound:
++Lower bounds:
++* `selected_floor` (`New.Endgame.LongForms`): apply `one_determinant` on the selected span
++  with both maps equal to the untwisted lift. The ratio is one.
+ * `exists_isFitFamily` (`New.Selmer.FitTwistsExist`): twists `θ ι`, one for each `ι : ℂ ≃ ℚ̄_l`,
+   with the congruence bounds `IsFitFamily`
+ * `volume_iota_eq_prod_liftVolume` (`New.Rows.RowVolume`): volume of the chain = constant × lift
+@@ -63,8 +70,6 @@ Lower bound:
+ Prime sums:
+ * `remainder_eq` (`New.Endgame.ShortAndEnough`): `remainder` in terms of the remainders
+   `primeError`
+-* `abs_mainHeight_add_remainder_le` (`New.Endgame.ShortAndEnough`): crude bounds for `h_main` and
+-  `remainder`
+
+ Analysis:
+ * `exists_data` (`New.Data.DataExist`): data at every large `x`
+@@ -107,8 +112,7 @@ Scales (`New.Data.AdmissibleData`, `New.Data.Magnitudes`; `N₀`, `d` fixed, `x
+
+ Errors per dimension, with `L = f a log⁴ b`:
+ * length, Theorem A (a): L
+-* missing dimensions, Theorem B, `abs_mainHeight_add_remainder_le`: 4 b⁻² · b² x⁹⁹
+-* index, Theorems A (b), B: 2 · 5 log (1 + b²) · `budget`
++* index, Theorems A (b), B: 4 · 5 log (1 + b²) · `budget`, since rowDim ≤ 2 n
+ * covolume, Theorem C: 3 L
+
+ Their sum is at most `f a log⁵ b`. Exponents such as 99 and 999 are slack: every power of `x` that
+@@ -121,28 +125,13 @@ The inequality (⋆): upper bound for weighted non-split primes. -/
+ lemma star_inequality {P} {D : Data P} : D.m * D.remainder ≤ D.logB ^ 2 * D.budget :=
+   D.exists_family_covolumeSq_le.elim fun n ⟨y, i, big, ⟨δ, index, I⟩, short⟩ ↦ by
+   have d0 : (0 : ℝ) < D.rowDim := mod_cast D.finrank_rows_ne_zero.pos
+-  -- `d` is the dimension, `L = f a log⁴ b` the unit of error, `exp h` the bound per form
+-  set d := (D.rowDim : ℝ)
+-  set L := D.logB * D.budget
+-  set h := D.mainHeight - D.m * D.remainder + L with def_h
+-  have crude : -h ≤ D.b ^ 2 * D.x ^ 99 := by
+-    grw [def_h, ← abs_mainHeight_add_remainder_le, ← neg_le_abs, ← le_abs_self,
+-      ← (HasLogBound.pos D : 0 < L)]
+-    simp
+-  have both : d * (D.mainHeight - 3 * L) ≤ d * (D.mainHeight - D.m * D.remainder + L + 4 *
+-    D.x ^ 99 + 10 * log (1 + D.b ^ 2) * D.budget) := calc
+-    _ ≤ d * h + (d - n) * -h + 2 * δ := (integral_forms_long i big I short).trans_eq (by ring)
+-                    -- the missing dimensions are a share `4 / b²`, and the index is small
+-    _ ≤ d * h + 4 / D.b ^ 2 * d * (D.b ^ 2 * D.x ^ 99) + 2 *
+-      (5 * d * log (1 + D.b ^ 2) * D.budget) := by
+-      grw [crude, index, show d - n ≤ 4 / D.b ^ 2 * d by linarith]
+-      exact sub_nonneg.2 (mod_cast Fintype.card_fin n ▸ i.fintype_card_le_finrank : (n : ℝ) ≤
+-        D.rowDim)
+-    _ = _ := by rw [def_h]; field [exp_ne_zero]
+-  -- divide by `d`; `h_main` cancels
+-  calc D.m * D.remainder ≤ 4 * L + 4 * D.x ^ 99 + 10 * log (1 + D.b ^ 2) * D.budget := by
+-        linarith [le_of_mul_le_mul_left both d0]
+-    _ ≤ _ := D.le_of_hasLogBound
++  have rank : (n : ℝ) ≤ D.rowDim := mod_cast Fintype.card_fin n ▸ i.fintype_card_le_finrank
++  have share : 4 / D.b ^ 2 ≤ 2⁻¹ := D.le_of_hasLogBound
++  have paid : δ ≤ D.rowDim * (5 * log (1 + D.b ^ 2) * D.budget) := index.trans_eq (by ring)
++  refine SelectedRank.finish (E := D.logB * D.budget) (H := D.mainHeight)
++    (J := 5 * log (1 + D.b ^ 2) * D.budget) d0 rank big share paid
++    (selected_floor i I short) (integral_forms_long i big I short) ?_
++  exact D.le_of_hasLogBound
+
+ /-- One-sided bound: for parameters N₀, d as in `Parameters` and 0 < ε < 1/100, the remainder
+ R_{N₀}(x) (`primeError`) is at most x^{8ε − 1/2} for all large x. -/
