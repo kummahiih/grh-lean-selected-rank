@@ -66,9 +66,10 @@ gives us everything new in the row.
 
 This explains the **quotient space** in the proof. Two vectors count
 as the same there if their difference lies in the old span. Choose
-vectors from the offered row whose classes form a basis in the quotient.
-That way we cover every new direction and keep the original short
-vectors. In the RH argument each translate offers a row of forms.
+vectors from the row whose classes form a basis of that row’s image in
+the quotient. These vectors cover all the new directions that row can
+supply. We keep the original short vectors. In the RH argument each
+translate offers a row of forms.
 Section 9 shows how an average overlap can identify a useful row even
 when we cannot list all the overlaps.
 
