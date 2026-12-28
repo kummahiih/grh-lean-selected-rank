@@ -1,0 +1,93 @@
+Local verification excerpts, 29 December 2026 (Helsinki)
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+
+Only the kernel replay lines and the axiom reports are reproduced below.
+The last three runs use reduced imports. See README.md for the hypotheses.
+
+$ scripts/check-scalars.sh
+replaying Bounds
+replaying Sharpness
+replaying SelectedRank
+'SelectedRank.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedRank.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedRank.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedRank.budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedRank.unbounded_without_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedRank.original_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedRank.earlier_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the axiom lists of 7 required declarations.
+
+$ scripts/replay.sh readable
+replaying ReadableBound
+replaying Bounds
+replaying SelectedRank
+replaying SpanFloor
+replaying Untwisted
+replaying RelativeIndex
+replaying New.Spanning.SecondMoment.FewTranslates
+replaying New.Reduction.Lattices.TwistedLattice
+replaying Replay.Gram
+replaying Replay.Heights
+'New.log_product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.HeightLe.nonneg_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.HeightLe.neg_le_of_norm_map_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.norm_det_mul_det_gram_mul_det_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.norm_det_pairing_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.CovolumeLe.norm_map_det_gram_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.CovolumeLe.sumElim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.heightLe_pow_mul_det_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.PrimePadicIso.Carries.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.IndexLe.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.IndexLe.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.reserve_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.reserve_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.potential_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.reserve_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.select_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.select_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.compare_at_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.log_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.compare_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.round_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.untwisted_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.untwisted_floor_on_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.covolume_add_index_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.readable_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.TwistedLattice.relative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the axiom lists of 27 required declarations.
+
+$ scripts/replay.sh compact
+replaying ReplayHeights
+replaying ReplayDeterminant
+replaying ReplayPlace
+replaying ReplayFloor
+replaying ReplayIndex
+replaying ReplayPSD
+replaying SelectedRank
+replaying Bounds
+replaying CompactBound
+'exists_ringEquiv_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mk_complex_eq_mk_padicAlgCl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isAlgebraic_of_padic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsIntMatrix.det_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'log_product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeightLe.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compact_selected_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compact_index_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ostrowski_taussky' depends on axioms: [propext, Classical.choice, Quot.sound]
+'norm_det_le_norm_det_of_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'norm_det_sq_le_of_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactSelection.gram_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactSelection.compact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the axiom lists of 14 required declarations.
+
+$ scripts/replay.sh reserve
+replaying ReplaySelection
+'SelectedRank.rank_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_few_translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedRank.exists_few_translates_by_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the axiom lists of 3 required declarations.

@@ -1,6 +1,6 @@
 name = "SelectedRankVerification"
 srcDir = "proofs"
-defaultTargets = ["SelectedRank", "Sharpness"]
+defaultTargets = ["SelectedRank", "Sharpness", "Bounds"]
 
 [leanOptions]
 autoImplicit = false
@@ -18,3 +18,6 @@ name = "SelectedRank"
 
 [[lean_lib]]
 name = "Sharpness"
+
+[[lean_lib]]
+name = "Bounds"
