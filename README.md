@@ -90,14 +90,15 @@ scripts/replay.sh reserve
 | [Compact selection](proofs/CompactReserve.lean) | The original stopping rank and a bound on the number of translates times source dimension by $5M\log(1+\eta^{-1})$, using concavity of the logarithm. | Spread with $\eta\gt 0$ and a nonzero source. Here $M$ is the dimension of the selected sum of ranges. Converting that cost to a lattice index requires a separate certificate. |
 
 [SelectedRank.lean](proofs/SelectedRank.lean) contains the comparison.
-[Sharpness.lean](proofs/Sharpness.lean) gives the slack identity and
+[Sharpness.lean](proofs/Sharpness.lean) proves the zero-cost comparison as
+`SelectedRank.selected_rank` and gives the slack identity and
 a necessary and sufficient scalar budget for signed $K$. With $M\lt D$
 and the Gram bound omitted, the remainder can exceed any prescribed number.
 
 ## What the proof checks cover
 
 The [local transcript](results/lean.txt) records the kernel replays and
-axiom lists. The original 51 reports matched the [GitHub run on 28b80e3](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52398263379). Five additional reports cover [the sieve](proofs/Sieve.lean) and two cover [prime budgets](proofs/CompactBudget.lean). The [short workflow](.github/workflows/verify.yml) reruns
+axiom lists. The original 51 reports matched the [GitHub run on 28b80e3](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52398263379). Five additional reports cover [the sieve](proofs/Sieve.lean) and two cover [prime budgets](proofs/CompactBudget.lean). One further report checks the zero-cost result separately. The [short workflow](.github/workflows/verify.yml) reruns
 the checks and tests both source patches. Each named report must be
 present. [The checker](scripts/check-axioms.py) accepts only
 `propext`, `Classical.choice` and `Quot.sound`. An explicit hypothesis

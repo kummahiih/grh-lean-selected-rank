@@ -284,9 +284,10 @@ without installing Lean or obtaining the sources of the arithmetic development.
 
 [Sieve.lean](../proofs/Sieve.lean) proves the set equation and the
 weighted coset identity. The paper derives the residue criterion and
-the centered remainder. The [58 short axiom reports](../results/lean.txt)
-cover twelve default declarations and 46 reports from three reduced
-replays. The two new reports concern compact prime budgets. The journal
+the centered remainder. The [59 short axiom reports](../results/lean.txt)
+cover thirteen default declarations and 46 reports from three reduced
+replays. The v2 mapping distinguishes the [zero-cost proof](../proofs/Sharpness.lean#L10)
+from the [general completion bound](../proofs/SelectedRank.lean). The journal
 replayed the v1 default targets. Its check does not cover the reduced
 imports.
 

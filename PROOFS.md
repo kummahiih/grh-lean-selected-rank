@@ -158,14 +158,14 @@ The [recorded transcript](results/lean.txt) uses Lean 4.35.0.
 
 | Check | Reports | Import scope |
 | --- | --- | --- |
-| Scalars | [7](results/lean.txt#L14-L20) | Real inequalities over Mathlib |
-| Sieve | [5](results/lean.txt#L21-L25) | Flat set equation, finite sums and translation of a kernel |
-| Readable | [27](results/lean.txt#L28-L66) | [Reduced imports](proofs/check-readable.sh) including the height, Gram and twisted lattice proofs |
-| Compact | [16](results/lean.txt#L68-L95) | [Reduced imports](proofs/check-determinant.sh) including `HeightLe.nonneg` and `one_determinant` |
-| Compact selection | [3](results/lean.txt#L97-L102) | [Reduced imports](proofs/check-reserve.sh) including the original and strengthened selection lemmas |
+| Scalars | [8](results/lean.txt#L14-L21) | Real inequalities over Mathlib |
+| Sieve | [5](results/lean.txt#L22-L26) | Flat set equation, finite sums and translation of a kernel |
+| Readable | [27](results/lean.txt#L29-L67) | [Reduced imports](proofs/check-readable.sh) including the height, Gram and twisted lattice proofs |
+| Compact | [16](results/lean.txt#L69-L96) | [Reduced imports](proofs/check-determinant.sh) including `HeightLe.nonneg` and `one_determinant` |
+| Compact selection | [3](results/lean.txt#L98-L103) | [Reduced imports](proofs/check-reserve.sh) including the original and strengthened selection lemmas |
 
 The [axiom checker](scripts/check-axioms.py) accepts only `propext`,
-`Classical.choice` and `Quot.sound`. The 58 reports leave every
+`Classical.choice` and `Quot.sound`. The 59 reports leave every
 hypothesis in the theorem statements in force.
 
 The [full workflow](.github/workflows/full.yml) tests three separate
@@ -174,7 +174,7 @@ and [builds through Main](scripts/full.sh), checking the modified
 argument and five public conclusions. The [application job](scripts/application.sh)
 runs [check-full.sh](proofs/check-full.sh) with `--application` on the
 unmodified readable import graph to check [Poincare](proofs/Poincare.lean).
-Each integration requires its own successful job. The 58 reports cover
+Each integration requires its own successful job. The 59 reports cover
 only the short checks.
 
 ### Article and code versions
@@ -183,10 +183,19 @@ The [v1 article](https://certxiv.org/abs/certxiv:2612.00210v1) links to
 `725798693d7997cc67951f0f37ce80d632d160c8`. The journal replayed
 `e38634f2af87e9525de9690fab08334c81bb32b2`. Only paper files differ.
 The default target list is SelectedRank, Sharpness, Bounds and Sieve.
-The 12 default results are distinct from the reduced checks and full jobs.
+The 12 default results for v1 are distinct from the reduced checks and full jobs.
 The [new prime-budget proof](proofs/CompactBudget.lean) at
 `0d5b3ba4a3f88f1eabcf90f16ba823e0e358bcb9` adds two reduced reports.
-The default build, Python checks and full integration inputs are unchanged.
+At that revision the default build, Python checks and full integration
+inputs were unchanged.
+
+For the v2 claim map the default project now checks 13 distinct declarations.
+Claim `cost` uses `SelectedRank.completion` for an arbitrary real completion cost.
+Claim `rank` uses [SelectedRank.selected_rank](proofs/Sharpness.lean#L10),
+its zero-cost corollary with the same rank, shortness and determinant
+hypotheses. This additional declaration leaves all original proofs and the
+inputs to the three full builds unchanged. The table in §8.1 of the paper
+describes the earlier pinned revisions.
 
 To compare the evidence, run these commands in a clone with full history.
 
