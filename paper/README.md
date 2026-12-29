@@ -1,6 +1,6 @@
 # Why the main height cancels
 
-[Paper (13 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Lean checks](../README.md#reproduce-the-short-checks)
+[Paper (14 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Review](review.md) · [Proof guide](../PROOFS.md)
 
 *Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument*
 
@@ -180,6 +180,21 @@ places. Here the complex estimates contribute at most $V$ after averaging,
 and the prime estimates contribute at most $2\delta$. Hence
 $0\le V+2\delta=W$.
 
+## What does the sieve have to do with the prime sum?
+
+Return to the row calculation. In the first example, every target is
+tested to see whether an earlier row has reached it. On page 13 the
+objects being counted are residue classes. Each place starts with a
+default weight. Only the places in one designated set get a different
+weight.
+
+For each integer in the prime sum, multiplication moves the starting
+places into one residue class. Either that class contains the entire
+designated set or it misses the set. Section 9.2 counts the changed
+weights exactly and writes the prime sum as a default term plus a
+correction. This counting argument explains the shape of the remainder.
+Bounding it still needs the arithmetic hypotheses on page 5.
+
 ## The cancellation in one line
 
 Theorems A and B of the existing argument supply enough short vectors
@@ -242,7 +257,7 @@ without installing Lean or obtaining the sources of the arithmetic development.
 | Can the completion cost be improved from these inputs alone? | [Sharpness.lean](../proofs/Sharpness.lean) |
 | Which assumptions remain? | [Verification scope](../README.md#what-the-proof-checks-cover) and [full upstream checks](../README.md#full-upstream-checks) |
 
-Section 8 distinguishes the written proofs from the Lean checks. The sieve
+Sections 8 and 9 distinguish the written proofs from the Lean checks. The sieve
 examples use exact Python calculations. The determinant proofs in this
 repository use reduced imports. The [51 axiom reports](../results/lean.txt) describe the
 named declarations. The arithmetic assumptions are visible in their
