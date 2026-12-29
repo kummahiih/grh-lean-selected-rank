@@ -1,6 +1,6 @@
 # Selected-rank determinant verification
 
-[Read the paper (PDF)](paper/selected-rank.pdf) · [Plain-English guide](paper/README.md) · [LaTeX source](paper/selected-rank.tex) · [References](paper/references.bib)
+[Read the paper (PDF)](paper/selected-rank.pdf) · [Plain-English guide](paper/README.md) · [LaTeX source](paper/selected-rank.tex) · [References](paper/references.bib) · [Proof guide](PROOFS.md)
 
 **Start with the [ordered sieve and category equation](paper/README.md#start-with-the-ordered-sieve).**
 Row 3 points to 6, 9 and 12. Row 2 already reached 6 and 12, so only 9
@@ -27,7 +27,7 @@ the Riemann hypothesis.
 
 ## The comparison
 
-The verification uses [both editions of grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207)
+The [source checkout script](scripts/upstream.sh) pins both editions of grh-lean
 at `72fead102f663d5c7a407964a13dc0cf9d977207`, Lean 4.35.0 and
 Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 
@@ -84,7 +84,8 @@ present. [The checker](scripts/check-axioms.py) accepts only
 `propext`, `Classical.choice` and `Quot.sound`. An explicit hypothesis
 in a theorem statement will not appear in its axiom report.
 
-The reduced checks go beyond the [earlier replay](https://github.com/kummahiih/python-lattice-filtration-equations/blob/c67df1e0bfd1c01d61d811017e65846248f4101f/research/upstream/selected-replay.md).
+The [proof guide](PROOFS.md) compares both final arguments line by line
+and records exactly which imports and hypotheses the checks use.
 
 * [Readable extraction](proofs/check-readable.sh) retains every declaration
   of `Heights`, `GramDeterminant` and `TwistedLattice`. It includes proofs
@@ -135,11 +136,10 @@ Only a successful full job establishes the corresponding integration.
 ## Attribution
 
 The repository retains its [MIT license](LICENSE).
-The [paper and numerical checks](paper/) come from [the revised manuscript](https://github.com/kummahiih/python-lattice-filtration-equations/tree/68d486a4e0ec916dd7d27cc46d583eae30457b02/paper/selected-rank)
-under [the source project's MIT notice](licenses/paper-MIT.txt).
-The original scalar comparison, readable proof adapters, relative selection
-and the compact span argument draw on [the paper repository](https://github.com/kummahiih/python-lattice-filtration-equations/tree/c67df1e0bfd1c01d61d811017e65846248f4101f/research/upstream)
-under [its MIT notice](licenses/paper-MIT.txt). Here `Matrix.fromBlocks`
+The [manuscript and calculations](paper/), original scalar comparison,
+readable proof adapters, relative selection and compact span argument
+retain the [original MIT copyright and permission notice](licenses/paper-MIT.txt).
+Here `Matrix.fromBlocks`
 is qualified in [RelativeIndex.lean](proofs/RelativeIndex.lean) to avoid
 shadowing by an upstream lemma.
 

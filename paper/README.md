@@ -53,8 +53,24 @@ Read the three terms from left to right.
 
 All three answers must be no. Trying 6 repeats 6 and misses 9. Keeping
 only 9 works. In the product `C(3) * C(9)` the star draws the arrow
-from 3 to 9. The [executable equation](https://github.com/kummahiih/python-lattice-filtration-equations/blob/68d486a4e0ec916dd7d27cc46d583eae30457b02/paper/selected-rank/README.md#run-the-category-equation)
-checks every possible choice on the twelve labels.
+from 3 to 9. The [executable equation](verify.py) checks every possible choice on
+the twelve labels. It implements a term as two sets of exposed labels
+and a set of arrows. The calculation uses only the Python standard
+library.
+
+Try this in a Python interpreter in the same directory as `verify.py`.
+
+```pycon
+>>> from verify import C, errors
+>>> A, B = C(4, 6, 8, 10, 12), C(6, 9, 12)
+>>> errors(A, B, C(6)) == C(6, 9)
+True
+>>> errors(A, B, C(9)) == C()
+True
+>>> (C(3) * (B - A)).arrows
+frozenset({(3, 9)})
+
+```
 
 ## When different labels give the same direction
 
@@ -213,6 +229,11 @@ proof of the Riemann hypothesis.
 
 ## From the paper to Lean
 
+The [proof guide](../PROOFS.md) collects both comparisons line by line,
+the exact assumptions and the locations of the original declarations.
+The paper gives the mathematical definitions. You can read the proof
+without installing Lean or obtaining the sources of the arithmetic development.
+
 | Question | Where to look |
 | --- | --- |
 | Why does the corrected bound have the right sign? | [Readable proof on the selected span](../proofs/SpanFloor.lean) and [compact determinant proof](../proofs/CompactFloor.lean) |
@@ -251,8 +272,7 @@ pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$out" select
 echo "$out/selected-rank.pdf"
 ```
 
-The PDF, source, bibliography, calculation script and [expected output](expected-output.txt)
-are unchanged copies from [the revised manuscript at 68d486a](https://github.com/kummahiih/python-lattice-filtration-equations/tree/68d486a4e0ec916dd7d27cc46d583eae30457b02/paper/selected-rank).
-The [review notes](https://github.com/kummahiih/python-lattice-filtration-equations/blob/68d486a4e0ec916dd7d27cc46d583eae30457b02/paper/selected-rank/review.md)
-describe the AI-assisted preparation and review of this draft. See the
-[source license](../licenses/paper-MIT.txt).
+All files for the paper are in this directory, including the
+[expected output](expected-output.txt). An AI assistant prepared the
+draft, mathematical comparisons and computational checks for author
+review. See the [license notice](../licenses/paper-MIT.txt).

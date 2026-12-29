@@ -1,0 +1,204 @@
+# From the sieve to the Lean proofs
+
+[Finite checks](paper/verify.py) · [Lean transcript](results/lean.txt) · [Upstream source locations](#upstream-source-locations)
+
+Row 3 adds one target after row 2. In a vector space the corresponding
+count is the dimension of the new row's image modulo the old span.
+In the arithmetic argument this gives a list of $M$ independent forms
+in a space of dimension $D$. The key question is what that list can
+tell us before anyone adds the remaining $D-M$ vectors.
+
+## What to check
+
+The [finite checks](paper/verify.py) test the category equation on all
+4,096 label sets, count the independent directions in five shifts and
+check the two inclusion paths on axes 27 and 75. The arrows record which
+maps to compose. The matrices establish that the composites agree and
+give the index. Compare the [expected output](paper/expected-output.txt).
+The general proofs are in the paper. These calculations are finite tests.
+
+Write $H$ for the main height, $r$ for the weighted remainder and $E$ for
+the error per form. Put $W=V+2\delta$, where $V$ bounds the logarithm of
+the squared volume and $\delta$ covers the logarithmic index. For
+$0\lt M\le D$ the comparison is
+
+```math
+H-3E\le\frac{W}{D}\le\frac{W}{M}\le H-r+E+\frac{2\delta}{M}.
+```
+
+Theorem C gives the first inequality using a completed basis. The middle
+one follows from $W\ge0$ on the original list. Shortness gives the last.
+Subtracting $H$ gives $r\le4E+2\delta/M$.
+
+| Question | Lean proof | What the proof assumes |
+| --- | --- | --- |
+| How does the height cancel? | [SelectedRank](proofs/SelectedRank.lean) proves `completion` and `finish`. | The rank, shortness and two lower bounds. With a cost $K$ per missing direction the extra term is $(D-M)K/D$. |
+| Is that cost sharp? | [Sharpness](proofs/Sharpness.lean) proves `slack`, `budget_iff` and `unbounded_without_floor`. | Real scalar inputs. For $M\lt D$, dropping $W\ge0$ permits arbitrarily large remainders. |
+| Why is $W\ge0$ in the readable edition? | [SpanFloor](proofs/SpanFloor.lean) proves `untwisted_floor_on_span` with an empty auxiliary list. [Untwisted](proofs/Untwisted.lean) uses global injectivity in the patch. | Independence, injectivity on the span for the first proof, permission to use twist one at each prime, the twisted lattice with its integral pairing, and index and volume bounds. |
+| Why is $W\ge0$ in the compact edition? | [CompactIndex](proofs/CompactIndex.lean) transfers the clearing matrices. [CompactFloor](proofs/CompactFloor.lean) applies `one_determinant` on the span with the same lift twice. | Independence, injectivity of the lift, integral pairings, uniform index allowances and a bound on every conjugate of the Gram determinant. |
+| Where do the constants come from? | [Bounds](proofs/Bounds.lean) proves `original_bounds`. [ReadableBound](proofs/ReadableBound.lean) gives $124E$ and [CompactBound](proofs/CompactBound.lean) gives $64E$. | Each application takes its own selected list, rank and index estimates, scales and Theorem C. Readable uses individual length bounds. Compact uses diagonal volume bounds, positivity of the mixed block matrix and trivial level of twist one. |
+
+At a prime, the two inputs to the pairing use embeddings $j$ and
+$j\circ c$, with $c$ complex conjugation. Each clearing determinant
+uses the same allowance at that prime. This accounts for $2\delta$.
+At infinity the two diagonal estimates use $\sigma$ and $c\sigma c$.
+The [compact proof of the conjugate bound](proofs/CompactBound.lean#L10-L23)
+shows why the uniformity matters.
+
+## Before and after
+
+Each table follows `star_inequality` in the original source. Both
+patches keep Theorems A, B and C. Put $B=\log b$, $E_0=faB^3$,
+$E=BE_0$ and $h=H-r+E$. The selected count `n` is $M$ in both
+editions. The rank estimate $(1-4/b^2)D\le M$ gives $D\le2M$ at these
+scales. Each patch writes $\delta\le DJ$ and uses `SelectedRank.finish`
+to reach $r\le4E+4\lvert J\rvert\le BE$. The separate proof of
+`original_bounds` uses $B\ge128$ to exhibit the numerical constants.
+
+### Readable edition
+
+In `grh/src/New/Reduction/MainInequality.lean`, `targetDim` is $D$,
+`mainAmount` is $H$ and `m * totalRemainder` is $r$.
+See the [readable patch](upstream-patches/readable.patch).
+
+| Lines | Original step | Revised step |
+| --- | --- | --- |
+| `87–101` | B gives positive dimension and enough translates. A gives short generators. | Keep these estimates and `logNormSq` equal to $h$. |
+| `102–113` | Extract a basis of the span of the short images. | Keep the same list and both rank bounds. |
+| `114–119` | Apply Hadamard at every automorphism. | Keep $V=Mh$. |
+| `120–129` | Bound the index by $DJ$ with $J=10\log(1+2b^2)E_0$. | Reuse this index certificate for both determinants. |
+| `130–134` | C gives $D(H-3E)\le W$. | Keep C. Check that twist one is allowed and apply `untwisted_floor` to get $W\ge0$. |
+| `135–141` | Use $H\ge0$ to enlarge $M(H+E)$ to $D(H+E)$ and obtain $Mr\le4DE+2\delta$. | Use $W/D\le W/M$ to get $Mr\le4ME+2\delta$. |
+| `142–156` | Use $D\le2M$ on the entire error and divide by $M$. | Apply the factor of two only to the index contribution and use the scale estimate. |
+
+The patch removes seven lemmas in `grh/src/New/Reduction/PrimeSums.lean`.
+They are `lambdaKResidueClass_mul_posPart_le_ite`, `primeSum_le`,
+`primeSum_mem_Icc`, `jetSize_sub_primeSum_mem_Icc`, `directionAmount_mem_Icc`,
+`le_mainAmount` and `mainAmount_nonneg`. It keeps `jetSize_mem_Icc`,
+used at `grh/src/New/UpperBound/Size/ArchimedeanSize.lean#L321`.
+
+### Compact edition
+
+In `grh-compact/src/New/Main.lean`, `rowDim` is $D$,
+`mainHeight` is $H$ and `m * remainder` is $r$.
+See the [compact patch](upstream-patches/compact.patch).
+
+| Lines | Original step | Revised step |
+| --- | --- | --- |
+| `121–127` | A and B give the list, rank, $V=Mh$ and $\delta\le DJ$ with $J=5\log(1+b^2)E_0$. | Keep the same witnesses. Independence also gives $M\le D$. |
+| `128–131` | Bound $-h$ by $b^2x^{99}$ using an absolute bound on the height and remainder. | Apply `Data.selected_floor` to the same list to get $W\ge0$. |
+| `132–134` | Use C and rewrite $Mh$ as $Dh+(D-M)(-h)$. | Keep C in the form $D(H-3E)\le W$ with $V=Mh$. |
+| `135–141` | Bound the missing term by $4Dx^{99}$ and insert the index estimate. | Compare $W/D$ with $W/M$ and use $D\le2M$ for the index. |
+| `142–145` | Divide by $D$ and cancel $H$. | Cancel $H$ at rank $M$ and apply the scale estimate. |
+
+The patch removes `Data.abs_mainHeight_add_remainder_le` from
+`grh-compact/src/New/Endgame/ShortAndEnough.lean#L72-L82`.
+The next step in each edition still calls `star_inequality`.
+
+## Optional selection arguments
+
+- [RelativeIndex](proofs/RelativeIndex.lean) combines the old and new
+  clearing matrices in a triangular block matrix. `reserve_average`
+  keeps the unused part of a decreasing price schedule. With a nonzero
+  source, spread, a sufficiently large source subspace, matching ranges,
+  short spanning vectors and a price per translate, `select_images`
+  controls the index in proportion to the rank selected.
+  [relative_bound](proofs/ReadableBound.lean#L40-L78) also assumes the
+  scale conditions, global injectivity, admissibility of twist one,
+  uniform length bounds and C. It gives $\delta\le6ME$ and $r\le16E$.
+- [CompactReserve](proofs/CompactReserve.lean) uses concavity to bound
+  the translate count times source dimension by $5M\log(1+\eta^{-1})$
+  for a nonzero source and spread parameter $\eta\gt0$. Here $M$ is
+  the dimension of the sum of the chosen ranges. A separate index
+  estimate is needed to turn this count into a denominator bound.
+- The fixed block estimate $12E$ is a written argument.
+  [earlier_stop](proofs/Bounds.lean#L56-L74) proves the scalar $8E$
+  deduction assuming the earlier rank, price, scale and completion
+  bounds. Its arithmetic application uses estimates inside C.
+
+## What was checked
+
+The [short workflow](.github/workflows/verify.yml) runs the
+[scalar checks](scripts/check-scalars.sh) and [three replays](scripts/replay.sh).
+The [recorded transcript](results/lean.txt) uses Lean 4.35.0.
+
+| Check | Reports | Import scope |
+| --- | --- | --- |
+| Scalars | [7](results/lean.txt#L9-L20) | Real inequalities over Mathlib |
+| Readable | [27](results/lean.txt#L22-L60) | [Reduced imports](proofs/check-readable.sh) including the height, Gram and twisted lattice proofs |
+| Compact | [14](results/lean.txt#L62-L86) | [Reduced imports](proofs/check-determinant.sh) including `HeightLe.nonneg` and `one_determinant` |
+| Compact selection | [3](results/lean.txt#L88-L93) | [Reduced imports](proofs/check-reserve.sh) including the original and strengthened selection lemmas |
+
+The [axiom checker](scripts/check-axioms.py) accepts only `propext`,
+`Classical.choice` and `Quot.sound`. The 51 reports leave every
+hypothesis in the theorem statements in force.
+
+The [full workflow](.github/workflows/full.yml) tests three separate
+claims. For each edition it [prepares an isolated copy](scripts/prepare.sh)
+and [builds through Main](scripts/full.sh), checking the modified
+argument and five public conclusions. The [application job](scripts/application.sh)
+runs [check-full.sh](proofs/check-full.sh) with `--application` on the
+unmodified readable import graph to check [Poincare](proofs/Poincare.lean).
+Each integration requires its own successful job. The 51 reports cover
+only the short checks.
+
+## Upstream source locations
+
+All paths below are relative to the checkout printed by
+[scripts/upstream.sh](scripts/upstream.sh) at revision
+`72fead102f663d5c7a407964a13dc0cf9d977207`. Line ranges refer to the
+unmodified files. For example, from this repository's root run
+
+```bash
+tree=$(scripts/upstream.sh)
+sed -n '130,156p' "$tree/grh/src/New/Reduction/MainInequality.lean"
+sed -n '121,145p' "$tree/grh-compact/src/New/Main.lean"
+```
+
+| Readable input | Source |
+| --- | --- |
+| Scale inequalities | `grh/src/New/Reduction/Data/Magnitudes.lean#L56-L112` |
+| Long order, weights and jets | `grh/src/New/Reduction/Data/AdmissibleData.lean#L214-L264` |
+| Height and remainder | `grh/src/New/Reduction/PrimeSums.lean#L62-L73` |
+| Constant at modulus one | `grh/src/New/Reduction/Zeros/PrimeError.lean#L151-L168` |
+| Weighted remainder | `grh/src/New/Reduction/PrimeSums.lean#L166-L180` |
+| Period | `grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L200-L205` |
+| Trivial twist | `grh/src/New/Determinant/Twist/FitTwists.lean#L59-L72` |
+| Target lattice | `grh/src/New/Reduction/IntegralTargetForms.lean#L61-L116` |
+| Index allowance | `grh/src/New/Reduction/Lattices/TwistedLattice.lean#L151-L167` |
+| Determinant height | `grh/src/New/Reduction/Lattices/TwistedLattice.lean#L444-L463` |
+| Product formula and lower bound | `grh/src/New/Reduction/Lattices/Heights.lean#L189-L230` |
+| A, short generators | `grh/src/New/Reduction/ShortAndEnough.lean#L254-L263` |
+| A, one translate | `grh/src/New/Reduction/ShortAndEnough.lean#L342-L369` |
+| A, combined index | `grh/src/New/Reduction/ShortAndEnough.lean#L373-L381` |
+| Projection estimate | `grh/src/New/Spanning/SecondMoment/FewTranslates.lean#L263-L326` |
+| Second moment | `grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L251-L303` |
+| Spread | `grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L332-L340` |
+| B, selection | `grh/src/New/Reduction/ShortAndEnough.lean#L410-L455` |
+| C, completed lower bound | `grh/src/New/Determinant/Twist/LongForms.lean#L209-L248` |
+| C, cost before rounding | `grh/src/New/Determinant/Twist/LongForms.lean#L219-L248` |
+| Final comparison | `grh/src/New/Reduction/MainInequality.lean#L130-L156` |
+| Next use | `grh/src/New/Reduction/OneSidedBound.lean#L50-L60` |
+
+| Compact input | Source |
+| --- | --- |
+| Scale inequalities | `grh-compact/src/New/Data/AdmissibleData.lean#L12-L34` |
+| Rounded parameters | `grh-compact/src/New/Data/AdmissibleData.lean#L84-L151` |
+| Height and remainder | `grh-compact/src/New/Endgame/ShortAndEnough.lean#L29-L43` |
+| Weighted remainder | `grh-compact/src/New/Endgame/ShortAndEnough.lean#L84-L109` |
+| Period | `grh-compact/src/New/Data/Different.lean#L83-L87` |
+| Family height | `grh-compact/src/New/Heights/Heights.lean#L17-L23` |
+| Trivial twist | `grh-compact/src/New/Exchange/LValueRatio.lean#L34-L44` |
+| Injectivity | `grh-compact/src/New/Exchange/ChainNorms.lean#L50-L55` |
+| Pairing and conjugate bounds | `grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean#L175-L233` |
+| Index allowance | `grh-compact/src/New/Endgame/ShortAndEnough.lean#L127-L133` |
+| Determinant lemma | `grh-compact/src/New/Heights/OneDeterminant.lean#L124-L149` |
+| Product formula and lower bound | `grh-compact/src/New/Heights/Heights.lean#L62-L77` |
+| A and B | `grh-compact/src/New/Endgame/ShortAndEnough.lean#L130-L178` |
+| Spread | `grh-compact/src/New/Filling/FillingTheorem.lean#L16-L40` |
+| Selection potential | `grh-compact/src/New/Heights/OneDeterminant.lean#L94-L112` |
+| Selected family | `grh-compact/src/New/Endgame/LongForms.lean#L75-L92` |
+| C, cost before rounding | `grh-compact/src/New/Endgame/LongForms.lean#L19-L71` |
+| C, completed lower bound | `grh-compact/src/New/Endgame/LongForms.lean#L60-L71` |
+| Final comparison | `grh-compact/src/New/Main.lean#L121-L145` |
+| Next use | `grh-compact/src/New/Main.lean#L147-L167` |
