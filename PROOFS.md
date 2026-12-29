@@ -213,12 +213,23 @@ Two passed. Each row describes exactly what its own log establishes.
 | [Readable application](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074226312) | Passed | Built the unmodified upstream dependencies used by the Poincaré argument, then replayed the application and checked six reports, including `New.Data.selected_inequality`. This is the optional relative selection proof. |
 | [Readable replacement](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074226229) | Failed on the earlier patch | The proof of admissibility of twist one stopped at a coprimality goal in `MainInequality.lean`. The current patch explicitly unfolds `TameChar.normQ` as in the passing application. See the [new full job at e38634f](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52420306473/job/162154278021) for the revised patch. |
 
-The full compact inputs and readable application inputs are unchanged
-since that run. The two passing jobs are independent of the change to
-the readable patch. The [full workflow history](https://github.com/kummahiih/grh-lean-selected-rank/actions/workflows/full.yml)
-records subsequent tests. Short replays and a successful patch application
-alone cannot establish that deleting the seven readable lemmas is safe
-through every downstream theorem.
+**The revised readable replacement passed.** The
+[full readable job](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52420306473/job/162154278021)
+at `e38634f2af87e9525de9690fab08334c81bb32b2` completed all 9,854
+build jobs and replayed six modules through `Main`. Nine axiom reports
+passed, including `New.star_inequality`, `New.TwistedLattice.untwisted_floor`
+and all five public conclusions. Each lists only `propext`, `Classical.choice`
+and `Quot.sound`. The [archived excerpts](results/full.txt) retain the
+build, kernel replay and axiom lines for all three successful tests.
+
+The [preparation script](scripts/prepare.sh) checks the absence of
+`lambdaKResidueClass_mul_posPart_le_ite`, `primeSum_le`,
+`primeSum_mem_Icc`, `jetSize_sub_primeSum_mem_Icc`,
+`directionAmount_mem_Icc`, `le_mainAmount` and `mainAmount_nonneg`.
+It also checks that `jetSize_mem_Icc` remains. The full compact and
+readable application inputs are unchanged since their successful runs.
+The readable replacement uses the revised patch. The journal's default
+project does not run these full jobs.
 
 ## Upstream source locations
 

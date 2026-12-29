@@ -147,6 +147,8 @@ inspect the axiom lists of the modified argument and the five public
 conclusions. The third job runs [check-full.sh](proofs/check-full.sh)
 with `--application` against the original readable import graph. It tests
 the stronger [Poincaré application](proofs/Poincare.lean) separately.
+Both replacements passed through `Main`. The readable application also passed.
+See the [three build records](results/full.txt) and the [revision guide](PROOFS.md#full-checks-at-the-cited-upstream-revision).
 The full jobs can take several hours. Consult each
 [full job result](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894)
 at `60678d2` or [later full runs](https://github.com/kummahiih/grh-lean-selected-rank/actions/workflows/full.yml).
