@@ -1,10 +1,16 @@
 # Why the main height cancels
 
-[Paper (13 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Lean checks](../README.md#reproduce-the-short-checks)
+[Paper (16 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Review](review.md) · [Proof guide](../PROOFS.md)
 
 *Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument*
 
-Pauli Rikula · Research draft, 29 December 2026
+Pauli Rikula · 29 December 2026
+
+**This paper simplifies the final comparison in the shortened Alpöge–Claude
+proof of the Riemann hypothesis.** One edition estimates the sign of the
+main height. The other estimates how big a term containing that height
+can be. Both can use the same short comparison without either estimate.
+Theorems A, B and C still do the arithmetic work.
 
 The first four pages follow a calculation from the ordered prime sieve
 to a bound on a sum over primes. To follow the mathematics, [start with
@@ -53,8 +59,24 @@ Read the three terms from left to right.
 
 All three answers must be no. Trying 6 repeats 6 and misses 9. Keeping
 only 9 works. In the product `C(3) * C(9)` the star draws the arrow
-from 3 to 9. The [executable equation](https://github.com/kummahiih/python-lattice-filtration-equations/blob/68d486a4e0ec916dd7d27cc46d583eae30457b02/paper/selected-rank/README.md#run-the-category-equation)
-checks every possible choice on the twelve labels.
+from 3 to 9. The [executable equation](verify.py) checks every possible choice on
+the twelve labels. It implements a term as two sets of exposed labels
+and a set of arrows. The calculation uses only the Python standard
+library.
+
+Try this in a Python interpreter in the same directory as `verify.py`.
+
+```pycon
+>>> from verify import C, errors
+>>> A, B = C(4, 6, 8, 10, 12), C(6, 9, 12)
+>>> errors(A, B, C(6)) == C(6, 9)
+True
+>>> errors(A, B, C(9)) == C()
+True
+>>> (C(3) * (B - A)).arrows
+frozenset({(3, 9)})
+
+```
 
 ## When different labels give the same direction
 
@@ -70,8 +92,18 @@ vectors from the row whose classes form a basis of that row’s image in
 the quotient. These vectors cover all the new directions that row can
 supply. We keep the original short vectors. In the RH argument each
 translate offers a row of forms.
-Section 9 shows how an average overlap can identify a useful row even
-when we cannot list all the overlaps.
+
+Page 12 gives a rule we can actually run. Project each candidate onto
+the space perpendicular to everything we have kept. A zero result means
+it is already covered. Otherwise keep the original candidate and update
+the span before testing the next one. On distinct coordinate axes this
+is the same decision as solving the category equation.
+
+Why keep the original vector? Even the projection of $(1,0)$ perpendicular
+to $(1,1)$ is $(1/2,-1/2)$. It can introduce denominators. The available
+arithmetic estimates cover the original vectors. Each nonzero squared
+residual length tells us how much the Gram determinant grows. Section 9.1
+uses an average overlap to find a useful row.
 
 ## Why keep the repeated entries?
 
@@ -164,6 +196,26 @@ places. Here the complex estimates contribute at most $V$ after averaging,
 and the prime estimates contribute at most $2\delta$. Hence
 $0\le V+2\delta=W$.
 
+## What does the sieve have to do with the prime sum?
+
+The same equation from row 3 appears in the prime sum on pages 14–15.
+The roles of the sets change. The row now consists of residue classes,
+and the set of places with a special weight stays fixed. The root is
+the part of the row that keeps the default weight.
+
+For instance, take the three classes 1, 4 and 7 modulo 9. Give 2 and 8
+a special weight. Multiplication by $-7$ sends the three classes to
+2, 8 and 5. The category equation leaves **5** with the default weight.
+The other two entries get the special weight. With the cutoffs 5 and 10
+in the example, those two contributions vanish. The one left over gives
+$1/7-1/10=3/70$ before multiplication by the prime weight.
+
+This calculation explains the correction term. Start by counting every
+place at its default weight and add the difference only on the hits.
+The hits occur in a specific residue class. Summing and subtracting the
+expected value gives precisely the remainder bounded in Section 4.
+That bound is the input to the next analytic step of the RH proof.
+
 ## The cancellation in one line
 
 Theorems A and B of the existing argument supply enough short vectors
@@ -213,6 +265,11 @@ proof of the Riemann hypothesis.
 
 ## From the paper to Lean
 
+The [proof guide](../PROOFS.md) collects both comparisons line by line,
+the exact assumptions and the locations of the original declarations.
+The paper gives the mathematical definitions. You can read the proof
+without installing Lean or obtaining the sources of the arithmetic development.
+
 | Question | Where to look |
 | --- | --- |
 | Why does the corrected bound have the right sign? | [Readable proof on the selected span](../proofs/SpanFloor.lean) and [compact determinant proof](../proofs/CompactFloor.lean) |
@@ -221,19 +278,23 @@ proof of the Riemann hypothesis.
 | Can the completion cost be improved from these inputs alone? | [Sharpness.lean](../proofs/Sharpness.lean) |
 | Which assumptions remain? | [Verification scope](../README.md#what-the-proof-checks-cover) and [full upstream checks](../README.md#full-upstream-checks) |
 
-Section 8 distinguishes the written proofs from the Lean checks. The sieve
-examples use exact Python calculations. The determinant proofs in this
-repository use reduced imports. The [51 axiom reports](../results/lean.txt) describe the
-named declarations. The arithmetic assumptions are visible in their
-statements. Full builds test whether the replacements work in the complete
-upstream projects.
+[Sieve.lean](../proofs/Sieve.lean) proves the set equation and the
+weighted coset identity. The paper derives the residue criterion and
+the centered remainder. The [56 short axiom reports](../results/lean.txt)
+cover the default Lean build and three reduced replays.
+
+The [full results](../PROOFS.md#full-checks-at-the-cited-upstream-revision)
+distinguish the successful compact replacement from the separate
+Poincaré application with unmodified readable dependencies. The first
+full readable replacement stopped at the trivial twist. Its revised
+proof still needs a successful full build.
 
 ## Reproduce the examples and the PDF
 
 Run the following from the repository root. The [calculation script](verify.py)
 uses the standard library of Python 3.10 or later. It checks the sieve
 equation, five shifts, inclusion triangle, plane example and finite sets of
-scalar and selection cases. The general proofs are in the paper.
+scalar and selection cases, as well as 1,620 residue coefficients. The general proofs are in the paper.
 
 ```bash
 cd paper
@@ -251,8 +312,6 @@ pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$out" select
 echo "$out/selected-rank.pdf"
 ```
 
-The PDF, source, bibliography, calculation script and [expected output](expected-output.txt)
-are unchanged copies from [the revised manuscript at 68d486a](https://github.com/kummahiih/python-lattice-filtration-equations/tree/68d486a4e0ec916dd7d27cc46d583eae30457b02/paper/selected-rank).
-The [review notes](https://github.com/kummahiih/python-lattice-filtration-equations/blob/68d486a4e0ec916dd7d27cc46d583eae30457b02/paper/selected-rank/review.md)
-describe the AI-assisted preparation and review of this draft. See the
-[source license](../licenses/paper-MIT.txt).
+All files for the paper are in this directory, including the
+[expected output](expected-output.txt). ChatGPT and Codex assisted with the
+mathematics, writing, proofs and checks. See the [license notice](../licenses/paper-MIT.txt).
