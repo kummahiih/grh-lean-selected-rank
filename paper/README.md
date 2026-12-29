@@ -1,6 +1,6 @@
 # Why the main height cancels
 
-[Paper (19 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Review](review.md) · [Proof guide](../PROOFS.md)
+[Updated manuscript (19 pages)](selected-rank.pdf) · [Updated LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Review](review.md) · [Proof guide](../PROOFS.md)
 
 *Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument*
 
@@ -12,13 +12,18 @@ main height. The other estimates how big a term containing that height
 can be. Both can use the same short comparison without either estimate.
 Theorems A, B and C still do the arithmetic work.
 
-[Journal article v1](https://certxiv.org/abs/certxiv:2612.00210v1) · This folder contains a proposed revision.
+[certXiv v2](https://certxiv.org/abs/certxiv:2612.00210v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00210v2.pdf) · [Published LaTeX](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/paper/selected-rank.tex) · [Earlier article (v1)](https://certxiv.org/abs/certxiv:2612.00210v1)
+
+Page 13 of the published v2 PDF lists the revised readable build as pending.
+The manuscript in this folder records its [successful completion through `Main`](../results/full.txt#L6-L28).
+The [version table](../PROOFS.md#article-and-code-versions) identifies the proofs
+cited by each published PDF and the revisions certXiv checked.
 
 Page 1 gives the comparison and its three hypotheses. Pages 2–4 explain
 where the proof comes from. Start with [row 3](#start-with-the-ordered-sieve)
 or go straight to [the cancellation](#the-cancellation-in-one-line).
 Pages 7–8 compare the two arithmetic arguments. Page 13 separates the
-journal replay, the reduced checks and the three full builds.
+v1 journal replay, the reduced checks and the three full builds.
 
 The goal is to bound an error in a weighted sum over primes. Call that error
 $r$. Two estimates contain the same quantity $H$, called the **main
@@ -285,11 +290,11 @@ without installing Lean or obtaining the sources of the arithmetic development.
 [Sieve.lean](../proofs/Sieve.lean) proves the set equation and the
 weighted coset identity. The paper derives the residue criterion and
 the centered remainder. The [59 short axiom reports](../results/lean.txt)
-cover thirteen default declarations and 46 reports from three reduced
-replays. The v2 mapping distinguishes the [zero-cost proof](../proofs/Sharpness.lean#L10)
-from the [general completion bound](../proofs/SelectedRank.lean). The journal
-replayed the v1 default targets. Its check does not cover the reduced
-imports.
+cover the 13 default declarations [verified by certXiv for v2](https://certxiv.org/objects/verifications/job-dc9a3823da0c/RY7567ZNGNL3IR75FYW5UBJFMB/report.json)
+and 46 reports from three separate reduced replays. The extra declaration
+since [v1](https://certxiv.org/objects/verifications/job-cbaf8588b021/A7BRJZXH3IQZGY2TYJHHPKS5Z2/report.json)
+gives the [zero-cost corollary](../proofs/Sharpness.lean#L10) its own name,
+distinct from the [general completion bound](../proofs/SelectedRank.lean#L8).
 
 The [full results](../PROOFS.md#full-checks-at-the-cited-upstream-revision)
 distinguish three successful tests. Both replacements built through
@@ -310,7 +315,7 @@ cd paper
 python3 -I -S -B verify.py | diff -u expected-output.txt -
 ```
 
-A successful comparison prints nothing. To rebuild the PDF in a separate
+A successful comparison prints nothing. To rebuild the updated manuscript in a separate
 directory, run these commands from the same `paper` directory with pdfLaTeX
 installed. The source includes the typeset references.
 

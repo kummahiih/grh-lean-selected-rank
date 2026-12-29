@@ -1,6 +1,6 @@
 # From the sieve to the Lean proofs
 
-[Finite checks](paper/verify.py) · [Lean transcript](results/lean.txt) · [Upstream source locations](#upstream-source-locations)
+[Article and code versions](#article-and-code-versions) · [Finite checks](paper/verify.py) · [Lean transcript](results/lean.txt) · [Upstream source locations](#upstream-source-locations)
 
 Row 3 adds one target after row 2. In a vector space the corresponding
 count is the dimension of the new row's image modulo the old span.
@@ -179,23 +179,31 @@ only the short checks.
 
 ### Article and code versions
 
-The [v1 article](https://certxiv.org/abs/certxiv:2612.00210v1) links to
-`725798693d7997cc67951f0f37ce80d632d160c8`. The journal replayed
-`e38634f2af87e9525de9690fab08334c81bb32b2`. Only paper files differ.
-The default target list is SelectedRank, Sharpness, Bounds and Sieve.
-The 12 default results for v1 are distinct from the reduced checks and full jobs.
-The [new prime-budget proof](proofs/CompactBudget.lean) at
-`0d5b3ba4a3f88f1eabcf90f16ba823e0e358bcb9` adds two reduced reports.
-At that revision the default build, Python checks and full integration
-inputs were unchanged.
+certXiv verified both editions at TCB-0 with Lean 4.35.0. The journal
+replayed the default targets `SelectedRank`, `Sharpness`, `Bounds` and
+`Sieve`. The reduced checks and full builds ran separately.
 
-For the v2 claim map the default project now checks 13 distinct declarations.
+| Article | Archived files | Proof revision cited in PDF | Revision checked by certXiv | Verification report |
+| --- | --- | --- | --- | --- |
+| [v2](https://certxiv.org/abs/certxiv:2612.00210v2) | [PDF](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/paper/selected-rank.pdf) · [LaTeX](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/paper/selected-rank.tex) | [`f90400a8a6ab`](https://github.com/kummahiih/grh-lean-selected-rank/tree/f90400a8a6ab8f69231b6e7ef05d1abdb1bc981c) | [`88e13c0cb409`](https://github.com/kummahiih/grh-lean-selected-rank/tree/88e13c0cb40978f302c156e7c3e4bb2a5b9607fe) | [13 declarations](https://certxiv.org/objects/verifications/job-dc9a3823da0c/RY7567ZNGNL3IR75FYW5UBJFMB/report.json) |
+| [v1](https://certxiv.org/abs/certxiv:2612.00210v1) | [PDF](https://github.com/kummahiih/grh-lean-selected-rank/blob/e38634f2af87e9525de9690fab08334c81bb32b2/paper/selected-rank.pdf) · [LaTeX](https://github.com/kummahiih/grh-lean-selected-rank/blob/e38634f2af87e9525de9690fab08334c81bb32b2/paper/selected-rank.tex) | [`725798693d79`](https://github.com/kummahiih/grh-lean-selected-rank/tree/725798693d7997cc67951f0f37ce80d632d160c8) | [`e38634f2af87`](https://github.com/kummahiih/grh-lean-selected-rank/tree/e38634f2af87e9525de9690fab08334c81bb32b2) | [12 declarations](https://certxiv.org/objects/verifications/job-cbaf8588b021/A7BRJZXH3IQZGY2TYJHHPKS5Z2/report.json) |
+
+The v2 replay checks one additional declaration.
 Claim `cost` uses `SelectedRank.completion` for an arbitrary real completion cost.
 Claim `rank` uses [SelectedRank.selected_rank](proofs/Sharpness.lean#L10),
 its zero-cost corollary with the same rank, shortness and determinant
-hypotheses. This additional declaration leaves all original proofs and the
-inputs to the three full builds unchanged. The table in §8.1 of the paper
-describes the earlier pinned revisions.
+hypotheses. The inputs to the three full builds are unchanged.
+
+Revision [`b738c6420e20`](https://github.com/kummahiih/grh-lean-selected-rank/tree/b738c6420e2011a7289d6441b3a15de5337eaa4b)
+contains the published v2 PDF and LaTeX. The [updated manuscript](paper/selected-rank.pdf)
+links to that revision for the proofs and build logs.
+Page 13 records the [successful readable replacement](results/full.txt#L6-L28)
+that was pending in the published v2 PDF. The journal replay in §8.1 is for v1.
+
+Only paper files differ between the two v1 revisions. The
+[prime-budget proof](proofs/CompactBudget.lean) at
+`0d5b3ba4a3f88f1eabcf90f16ba823e0e358bcb9` added two reduced reports
+without changing the default build, Python checks or full integration inputs.
 
 To compare the evidence, run these commands in a clone with full history.
 
@@ -203,9 +211,11 @@ To compare the evidence, run these commands in a clone with full history.
 git diff --name-status 725798693d79 e38634f2af87
 git diff --name-status 60678d248a97 e38634f2af87 -- proofs upstream-patches scripts .github
 git diff --name-status e38634f2af87 0d5b3ba4a3f8
+git diff --name-status f90400a8a6ab 88e13c0cb409 -- proofs scripts upstream-patches
+git diff b738c6420e20 88e13c0cb409 -- paper/selected-rank.tex
 ```
 
-All previously present Lean files survive unchanged from the first integration.
+The Lean files used by the full jobs are unchanged since the first integration.
 The compact build uses SelectedRank, CompactFloor and CompactIndex. The
 readable application uses RelativeIndex, Untwisted and Poincare. The readable
 replacement uses SelectedRank and Untwisted with a modified patch.
