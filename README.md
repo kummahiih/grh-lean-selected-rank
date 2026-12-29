@@ -1,6 +1,6 @@
 # Selected-rank determinant verification
 
-[certXiv v2](https://certxiv.org/abs/certxiv:2612.00210v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00210v2.pdf) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00210v2.bib) · [Plain-English guide](paper/README.md) · [Proof guide](PROOFS.md)
+[certXiv v2](https://certxiv.org/abs/certxiv:2612.00210v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00210v2.pdf) · [Verification ZIP for v2](archives/selected-rank-verification-v2.zip?raw=true) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00210v2.bib) · [Plain-English guide](paper/README.md) · [Proof guide](PROOFS.md)
 
 **Start with the [ordered sieve and category equation](paper/README.md#start-with-the-ordered-sieve).**
 Row 3 points to 6, 9 and 12. Row 2 already reached 6 and 12, so only 9
