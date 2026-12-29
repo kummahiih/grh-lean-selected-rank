@@ -21,7 +21,8 @@ estimates per selected vector and cancel the main height, whatever its sign.
 The [worked example](paper/README.md#two-vectors-in-three-dimensions)
 shows why two vectors in a plane suffice for this step.
 
-This repository checks that comparison in Lean. The argument still uses
+This simplifies the final comparison in the shortened proof of the Riemann
+hypothesis. Lean checks the comparison and the finite sieve identity. The argument still uses
 the arithmetic lower bound in Theorem C. It gives no independent proof of
 the Riemann hypothesis.
 
@@ -47,6 +48,16 @@ $$
 With $K=0$ and $A=3E$ this is $r\le 4E+2\delta/M$. Both applications
 retain Theorem C. They use $E_0=fa(\log b)^3$ and $E=E_0\log b$.
 The stronger selection argument is optional.
+
+## What a default build checks
+
+The default `lake build` compiles the scalar comparison, sharpness,
+numerical bounds and [five sieve theorems](proofs/Sieve.lean).
+The [replay manifest](certxiv.json) also names the standalone Python
+script. The introduction of a quotient, the analytic interpretation
+of the prime sum and the stronger fixed-block count are explained in
+the paper. The determinant replays and full integrations have their
+own commands and [results](PROOFS.md#full-checks-at-the-cited-upstream-revision).
 
 ## Reproduce the short checks
 
@@ -78,7 +89,7 @@ and the Gram bound omitted, the remainder can exceed any prescribed number.
 ## What the proof checks cover
 
 The [local transcript](results/lean.txt) records the kernel replays and
-axiom lists. All 51 reports matched the [GitHub run on 28b80e3](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52398263379). The [short workflow](.github/workflows/verify.yml) reruns
+axiom lists. The original 51 reports matched the [GitHub run on 28b80e3](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52398263379). Five additional reports cover [the sieve](proofs/Sieve.lean). The [short workflow](.github/workflows/verify.yml) reruns
 the checks and tests both source patches. Each named report must be
 present. [The checker](scripts/check-axioms.py) accepts only
 `propext`, `Classical.choice` and `Quot.sound`. An explicit hypothesis

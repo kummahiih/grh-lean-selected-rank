@@ -7,6 +7,7 @@ Only the kernel replay lines and the axiom reports are reproduced below.
 The last three runs use reduced imports. See README.md for the hypotheses.
 
 $ scripts/check-scalars.sh
+replaying Sieve
 replaying Bounds
 replaying Sharpness
 replaying SelectedRank
@@ -17,7 +18,12 @@ replaying SelectedRank
 'SelectedRank.unbounded_without_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SelectedRank.original_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SelectedRank.earlier_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified the axiom lists of 7 required declarations.
+'SelectedRank.sieve_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedRank.sieve_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedRank.sieve_coset_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedRank.sieve_coset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedRank.sieve_weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the axiom lists of 12 required declarations.
 
 $ scripts/replay.sh readable
 replaying ReadableBound

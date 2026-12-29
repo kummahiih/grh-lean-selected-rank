@@ -45,6 +45,24 @@ At infinity the two diagonal estimates use $\sigma$ and $c\sigma c$.
 The [compact proof of the conjugate bound](proofs/CompactBound.lean#L10-L23)
 shows why the uniformity matters.
 
+## From the category equation to the sum over primes
+
+[Sieve.lean](proofs/Sieve.lean) gives five theorems with ordinary Mathlib
+imports. The first is the equation of §1 on flat labels. A flat term has
+the same two label sets and no arrows, so equality reduces to equality
+of finite sets. The next theorem splits the price of a row into its default
+price and the change on its intersection with a designated set.
+
+For the other three results take a homomorphism $\pi$ of groups with
+finite kernel $K$ and a finite subset $A$ of the fibre over $c$.
+A translate $gK$ meets $A$ in all of $A$ if $\pi(g)=c$ and misses it
+otherwise. The last theorem, `sieve_weighted_sum`, sums the price change
+with arbitrary real weights. In §§9.2–9.3 take reduction of units for
+$\pi$, $K=T_a$, $A=T_b$, $c=-1$ and $g(\nu)=[-\nu]$. The paper proves
+the residue criterion, including the convention for nonunits, and
+computes the centered prime sum. The [Python script](paper/verify.py)
+checks the coefficients independently on 1,620 cases.
+
 ## Before and after
 
 Each table follows `star_inequality` in the original source. Both
@@ -124,13 +142,14 @@ The [recorded transcript](results/lean.txt) uses Lean 4.35.0.
 
 | Check | Reports | Import scope |
 | --- | --- | --- |
-| Scalars | [7](results/lean.txt#L9-L20) | Real inequalities over Mathlib |
-| Readable | [27](results/lean.txt#L22-L60) | [Reduced imports](proofs/check-readable.sh) including the height, Gram and twisted lattice proofs |
-| Compact | [14](results/lean.txt#L62-L86) | [Reduced imports](proofs/check-determinant.sh) including `HeightLe.nonneg` and `one_determinant` |
-| Compact selection | [3](results/lean.txt#L88-L93) | [Reduced imports](proofs/check-reserve.sh) including the original and strengthened selection lemmas |
+| Scalars | [7](results/lean.txt#L14-L20) | Real inequalities over Mathlib |
+| Sieve | [5](results/lean.txt#L21-L25) | Flat set equation, finite sums and translation of a kernel |
+| Readable | [27](results/lean.txt#L28-L66) | [Reduced imports](proofs/check-readable.sh) including the height, Gram and twisted lattice proofs |
+| Compact | [14](results/lean.txt#L68-L92) | [Reduced imports](proofs/check-determinant.sh) including `HeightLe.nonneg` and `one_determinant` |
+| Compact selection | [3](results/lean.txt#L94-L99) | [Reduced imports](proofs/check-reserve.sh) including the original and strengthened selection lemmas |
 
 The [axiom checker](scripts/check-axioms.py) accepts only `propext`,
-`Classical.choice` and `Quot.sound`. The 51 reports leave every
+`Classical.choice` and `Quot.sound`. The 56 reports leave every
 hypothesis in the theorem statements in force.
 
 The [full workflow](.github/workflows/full.yml) tests three separate
@@ -139,8 +158,27 @@ and [builds through Main](scripts/full.sh), checking the modified
 argument and five public conclusions. The [application job](scripts/application.sh)
 runs [check-full.sh](proofs/check-full.sh) with `--application` on the
 unmodified readable import graph to check [Poincare](proofs/Poincare.lean).
-Each integration requires its own successful job. The 51 reports cover
+Each integration requires its own successful job. The 56 reports cover
 only the short checks.
+
+### Full checks at the cited upstream revision
+
+The three jobs in [run 52396594894](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894)
+ran on verification revision `60678d248a979b33d2c01153b40fb407c83b4549`.
+Two passed. Each row describes exactly what its own log establishes.
+
+| Test | Result | Scope |
+| --- | --- | --- |
+| [Compact replacement](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074225789) | Passed | Built the edited project through `Main`, replayed the selected modules and checked eleven axiom reports. They include `star_inequality` and the five public conclusions. The patch deletes `Data.abs_mainHeight_add_remainder_le`. |
+| [Readable application](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074226312) | Passed | Built the unmodified upstream dependencies used by the Poincaré argument, then replayed the application and checked six reports, including `New.Data.selected_inequality`. This is the optional relative selection proof. |
+| [Readable replacement](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074226229) | Failed on the earlier patch | The proof of admissibility of twist one stopped at a coprimality goal in `MainInequality.lean`. The current patch explicitly unfolds `TameChar.normQ` as in the passing application. A new complete build is needed to certify the replacement. |
+
+The full compact inputs and readable application inputs are unchanged
+since that run. The two passing jobs are independent of the change to
+the readable patch. The [full workflow history](https://github.com/kummahiih/grh-lean-selected-rank/actions/workflows/full.yml)
+records subsequent tests. Short replays and a successful patch application
+alone cannot establish that deleting the seven readable lemmas is safe
+through every downstream theorem.
 
 ## Upstream source locations
 
