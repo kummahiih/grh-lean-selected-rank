@@ -1,0 +1,72 @@
+Full upstream checks, selected GitHub Actions log lines (UTC)
+Upstream 72fead102f663d5c7a407964a13dc0cf9d977207
+The two replacements build through Main. The application uses unmodified readable dependencies.
+Entries below retain the original times of build, replay and axiom lines. See PROOFS.md for the commands and scope.
+
+Readable replacement
+Verification revision e38634f2af87e9525de9690fab08334c81bb32b2
+https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52420306473/job/162154278021
+2026-12-29T00:51:54.4253494Z patching file src/New/Reduction/MainInequality.lean
+2026-12-29T00:51:54.4253906Z patching file src/New/Reduction/PrimeSums.lean
+2026-12-29T00:51:54.5577253Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-29T02:22:12.1174420Z Build completed successfully (9854 jobs).
+2026-12-29T02:22:19.0391290Z replaying New.SelectedRank
+2026-12-29T02:22:26.7111475Z replaying New.Untwisted
+2026-12-29T02:22:34.7930560Z replaying New.Reduction.PrimeSums
+2026-12-29T02:22:42.7964231Z replaying New.Reduction.MainInequality
+2026-12-29T02:22:50.8432169Z replaying New.Main
+2026-12-29T02:22:58.7300409Z replaying Main
+2026-12-29T02:23:02.9949103Z 'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T02:23:02.9950660Z 'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T02:23:02.9953985Z 'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T02:23:02.9954306Z 'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T02:23:02.9954603Z 'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T02:23:02.9954929Z 'New.TwistedLattice.untwisted_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T02:23:02.9955660Z 'New.star_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T02:23:02.9955941Z 'SelectedRank.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T02:23:02.9956222Z 'SelectedRank.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T02:23:03.2793608Z Verified the axiom lists of 9 required declarations.
+
+Compact replacement
+Verification revision 60678d248a979b33d2c01153b40fb407c83b4549
+https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074225789
+2026-12-28T22:12:45.7882018Z patching file src/New/Endgame/LongForms.lean
+2026-12-28T22:12:45.7882555Z patching file src/New/Endgame/ShortAndEnough.lean
+2026-12-28T22:12:45.7883027Z patching file src/New/Main.lean
+2026-12-28T22:12:45.8367672Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-29T00:18:26.7060128Z Build completed successfully (9846 jobs).
+2026-12-29T00:18:32.1404855Z replaying New.SelectedRank
+2026-12-29T00:18:36.8787728Z replaying New.CompactFloor
+2026-12-29T00:18:41.6247469Z replaying New.CompactIndex
+2026-12-29T00:18:47.4589180Z replaying New.Endgame.ShortAndEnough
+2026-12-29T00:18:52.7990631Z replaying New.Endgame.LongForms
+2026-12-29T00:18:58.3373358Z replaying New.Main
+2026-12-29T00:19:03.2507323Z replaying Main
+2026-12-29T00:19:06.8369885Z 'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:19:06.8372240Z 'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:19:06.8372754Z 'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:19:06.8373333Z 'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:19:06.8374426Z 'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:19:06.8374980Z 'compact_selected_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:19:06.8375373Z 'compact_index_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:19:06.8375962Z 'Data.selected_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:19:06.8376340Z 'star_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:19:06.8376781Z 'SelectedRank.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:19:06.8377191Z 'SelectedRank.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:19:07.0484863Z Verified the axiom lists of 11 required declarations.
+
+Readable application
+Verification revision 60678d248a979b33d2c01153b40fb407c83b4549
+https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074226312
+2026-12-28T22:27:35.3827835Z Build completed successfully (9157 jobs).
+2026-12-28T22:28:05.5846811Z replaying Untwisted
+2026-12-28T22:28:05.5847063Z replaying RelativeIndex
+2026-12-28T22:28:09.2070506Z 'New.TwistedLattice.select_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T22:28:09.2084597Z 'New.TwistedLattice.compare_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T22:28:09.2085806Z 'New.TwistedLattice.round_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T22:28:09.2086426Z 'New.TwistedLattice.untwisted_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:21:41.6812969Z Build completed successfully (9836 jobs).
+2026-12-29T00:21:59.2217929Z replaying Poincare
+2026-12-29T00:22:03.2130962Z 'New.Data.index_full_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:22:03.2131552Z 'New.Data.selected_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:22:03.5067489Z Verified the axiom lists of 6 required declarations.

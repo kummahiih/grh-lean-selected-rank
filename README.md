@@ -4,7 +4,7 @@
 
 **Start with the [ordered sieve and category equation](paper/README.md#start-with-the-ordered-sieve).**
 Row 3 points to 6, 9 and 12. Row 2 already reached 6 and 12, so only 9
-is new. The first four pages of the paper follow this question from
+is new. Pages 2–4 follow this question from
 labels to independent directions and then to the cost of clearing
 denominators. Section 9 explains how the arithmetic proof finds a row
 that adds enough directions.
@@ -49,6 +49,14 @@ With $K=0$ and $A=3E$ this is $r\le 4E+2\delta/M$. Both applications
 retain Theorem C. They use $E_0=fa(\log b)^3$ and $E=E_0\log b$.
 The stronger selection argument is optional.
 
+## Which edition was checked?
+
+The [published v1](https://certxiv.org/abs/certxiv:2612.00210v1) and the
+[proof guide](PROOFS.md#article-and-code-versions) identify the code
+used in the journal replay. The new proof that compact prime charges
+are nonnegative belongs to the reduced compact check. It leaves the
+journal targets and full builds unchanged.
+
 ## What a default build checks
 
 The default `lake build` compiles the scalar comparison, sharpness,
@@ -82,14 +90,15 @@ scripts/replay.sh reserve
 | [Compact selection](proofs/CompactReserve.lean) | The original stopping rank and a bound on the number of translates times source dimension by $5M\log(1+\eta^{-1})$, using concavity of the logarithm. | Spread with $\eta\gt 0$ and a nonzero source. Here $M$ is the dimension of the selected sum of ranges. Converting that cost to a lattice index requires a separate certificate. |
 
 [SelectedRank.lean](proofs/SelectedRank.lean) contains the comparison.
-[Sharpness.lean](proofs/Sharpness.lean) gives the slack identity and
+[Sharpness.lean](proofs/Sharpness.lean) proves the zero-cost comparison as
+`SelectedRank.selected_rank` and gives the slack identity and
 a necessary and sufficient scalar budget for signed $K$. With $M\lt D$
 and the Gram bound omitted, the remainder can exceed any prescribed number.
 
 ## What the proof checks cover
 
 The [local transcript](results/lean.txt) records the kernel replays and
-axiom lists. The original 51 reports matched the [GitHub run on 28b80e3](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52398263379). Five additional reports cover [the sieve](proofs/Sieve.lean). The [short workflow](.github/workflows/verify.yml) reruns
+axiom lists. The original 51 reports matched the [GitHub run on 28b80e3](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52398263379). Five additional reports cover [the sieve](proofs/Sieve.lean) and two cover [prime budgets](proofs/CompactBudget.lean). One further report checks the zero-cost result separately. The [short workflow](.github/workflows/verify.yml) reruns
 the checks and tests both source patches. Each named report must be
 present. [The checker](scripts/check-axioms.py) accepts only
 `propext`, `Classical.choice` and `Quot.sound`. An explicit hypothesis
@@ -139,6 +148,8 @@ inspect the axiom lists of the modified argument and the five public
 conclusions. The third job runs [check-full.sh](proofs/check-full.sh)
 with `--application` against the original readable import graph. It tests
 the stronger [Poincaré application](proofs/Poincare.lean) separately.
+Both replacements passed through `Main`. The readable application also passed.
+See the [three build records](results/full.txt) and the [revision guide](PROOFS.md#full-checks-at-the-cited-upstream-revision).
 The full jobs can take several hours. Consult each
 [full job result](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894)
 at `60678d2` or [later full runs](https://github.com/kummahiih/grh-lean-selected-rank/actions/workflows/full.yml).

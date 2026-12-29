@@ -91,14 +91,15 @@ sed '1s/^import New.Heights.OneDeterminant$/import ReplayDeterminant/' \
   "$proof/CompactFloor.lean" > "$root/ReplayFloor.lean"
 sed '1s/^import New.CompactFloor$/import ReplayFloor/;2s/^import Lib.Adelic.CuspForms.ClassReps$/import ReplayPlace/' \
   "$proof/CompactIndex.lean" > "$root/ReplayIndex.lean"
-cp "$proof"/{SelectedRank,Bounds,CompactBound}.lean "$root/"
+cp "$proof"/{SelectedRank,Bounds,CompactBound,CompactBudget}.lean "$root/"
 names=(exists_ringEquiv_extend mk_complex_eq_mk_padicAlgCl isAlgebraic_of_padic
        IsIntMatrix.det_mem log_product_formula HeightLe.nonneg one_determinant
        compact_selected_floor compact_index_floor ostrowski_taussky
        norm_det_le_norm_det_of_posSemidef norm_det_sq_le_of_posSemidef
-       CompactSelection.gram_upper CompactSelection.compact_bound)
+       CompactSelection.gram_upper CompactSelection.compact_bound
+       CompactSelection.prime_budget_nonneg CompactSelection.index_iff_prime_budget)
 {
-  echo 'import CompactBound'
+  echo 'import CompactBudget'
   printf '#print axioms %s\n' "${names[@]}"
 } > "$root/Check.lean"
 lake env bash -eu -c '
@@ -107,7 +108,7 @@ lake env bash -eu -c '
   cd "$root"
   opts=(-R "$root" --tstack=400000 -DmaxHeartbeats=4000000 -DmaxSynthPendingDepth=3
         -DautoImplicit=false -DrelaxedAutoImplicit=false)
-  mods=(ReplayHeights ReplayDeterminant ReplayPlace ReplayFloor ReplayIndex ReplayPSD SelectedRank Bounds CompactBound)
+  mods=(ReplayHeights ReplayDeterminant ReplayPlace ReplayFloor ReplayIndex ReplayPSD SelectedRank Bounds CompactBound CompactBudget)
   for mod in "${mods[@]}"; do
     lean "${opts[@]}" -o "$mod.olean" "$mod.lean"
   done

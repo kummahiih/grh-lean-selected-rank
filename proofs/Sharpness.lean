@@ -5,6 +5,15 @@ the determinant bound. These are statements about real inequalities only. -/
 
 namespace SelectedRank
 
+/-- Theorem 1. With zero completion cost the height cancels at the
+selected rank, without a sign assumption on the height. -/
+theorem selected_rank {M D H A E V r δ : ℝ} (pos : 0 < M) (rank : M ≤ D)
+    (short : V ≤ M * (H - r + E)) (long : D * (H - A) ≤ V + 2 * δ)
+    (gram : 0 ≤ V + 2 * δ) :
+    r ≤ E + A + 2 * δ / M := by
+  have zeroCost : D * (H - A) ≤ V + 2 * δ + (D - M) * 0 := by simpa using long
+  simpa using completion pos rank short zeroCost gram
+
 /-- Each contribution to the error beyond the actual remainder is visible.
 The final term disappears at full rank. -/
 theorem slack {M D : ℝ} (pos : 0 < M) (rank : M ≤ D) (A E δ K V H r : ℝ) :
