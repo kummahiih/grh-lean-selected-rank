@@ -291,10 +291,11 @@ replayed the v1 default targets. Its check does not cover the reduced
 imports.
 
 The [full results](../PROOFS.md#full-checks-at-the-cited-upstream-revision)
-distinguish the successful compact replacement from the separate
-Poincaré application with unmodified readable dependencies. The first
-full readable replacement stopped at the trivial twist. Its revised
-proof still needs a successful full build.
+distinguish three successful tests. Both replacements built through
+`Main`. The revised readable proof removed seven sign lemmas after the
+trivial twist check was fixed. The separate Poincaré application used
+unmodified readable dependencies. The [build records](https://github.com/kummahiih/grh-lean-selected-rank/blob/b738c6420e2011a7289d6441b3a15de5337eaa4b/results/full.txt)
+identify the exact versions and axiom lists.
 
 ## Reproduce the examples and the PDF
 
