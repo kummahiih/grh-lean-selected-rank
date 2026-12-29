@@ -1,6 +1,6 @@
 # Why the main height cancels
 
-[Paper (16 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Review](review.md) · [Proof guide](../PROOFS.md)
+[Paper (19 pages)](selected-rank.pdf) · [LaTeX](selected-rank.tex) · [Bibliography](references.bib) · [Review](review.md) · [Proof guide](../PROOFS.md)
 
 *Cancelling the main height at the selected rank in the shortened Alpöge–Claude argument*
 
@@ -12,10 +12,13 @@ main height. The other estimates how big a term containing that height
 can be. Both can use the same short comparison without either estimate.
 Theorems A, B and C still do the arithmetic work.
 
-The first four pages follow a calculation from the ordered prime sieve
-to a bound on a sum over primes. To follow the mathematics, [start with
-row 3](#start-with-the-ordered-sieve). To see the scalar step directly,
-[skip to the cancellation](#the-cancellation-in-one-line).
+[Journal article v1](https://certxiv.org/abs/certxiv:2612.00210v1) · This folder contains a proposed revision.
+
+Page 1 gives the comparison and its three hypotheses. Pages 2–4 explain
+where the proof comes from. Start with [row 3](#start-with-the-ordered-sieve)
+or go straight to [the cancellation](#the-cancellation-in-one-line).
+Pages 7–8 compare the two arithmetic arguments. Page 13 separates the
+journal replay, the reduced checks and the three full builds.
 
 The goal is to bound an error in a weighted sum over primes. Call that error
 $r$. Two estimates contain the same quantity $H$, called the **main
@@ -93,7 +96,7 @@ the quotient. These vectors cover all the new directions that row can
 supply. We keep the original short vectors. In the RH argument each
 translate offers a row of forms.
 
-Page 12 gives a rule we can actually run. Project each candidate onto
+Page 14 gives a rule we can actually run. Project each candidate onto
 the space perpendicular to everything we have kept. A zero result means
 it is already covered. Otherwise keep the original candidate and update
 the span before testing the next one. On distinct coordinate axes this
@@ -107,7 +110,7 @@ uses an average overlap to find a useful row.
 
 ## Why keep the repeated entries?
 
-Page 2 shifts six sieve sites around a circle of 150 positions. Each
+Page 3 shifts six sieve sites around a circle of 150 positions. Each
 step adds 30, which preserves divisibility by 2, 3 and 5. The five rows
 contribute 6, 6, 5, 4 and 4 new sites. That makes **25 distinct sites
 in 30 entries**.
@@ -198,7 +201,7 @@ $0\le V+2\delta=W$.
 
 ## What does the sieve have to do with the prime sum?
 
-The same equation from row 3 appears in the prime sum on pages 14–15.
+The same equation from row 3 appears in the prime sum on pages 16–17.
 The roles of the sets change. The row now consists of residue classes,
 and the set of places with a special weight stays fixed. The root is
 the part of the row that keeps the default weight.
@@ -273,6 +276,7 @@ without installing Lean or obtaining the sources of the arithmetic development.
 | Question | Where to look |
 | --- | --- |
 | Why does the corrected bound have the right sign? | [Readable proof on the selected span](../proofs/SpanFloor.lean) and [compact determinant proof](../proofs/CompactFloor.lean) |
+| Can compact prime charges be negative? | [CompactBudget.lean](../proofs/CompactBudget.lean) proves that each prime charge is nonnegative when twist one has level norm one. Charges at nonprimes may be set to zero. |
 | How does the main height cancel? | [SelectedRank.lean](../proofs/SelectedRank.lean), especially `completion` at $K=0$ |
 | How do the two editions reach the target? | [ReadableBound.lean](../proofs/ReadableBound.lean), [CompactBound.lean](../proofs/CompactBound.lean) and [Bounds.lean](../proofs/Bounds.lean) |
 | Can the completion cost be improved from these inputs alone? | [Sharpness.lean](../proofs/Sharpness.lean) |
@@ -280,8 +284,11 @@ without installing Lean or obtaining the sources of the arithmetic development.
 
 [Sieve.lean](../proofs/Sieve.lean) proves the set equation and the
 weighted coset identity. The paper derives the residue criterion and
-the centered remainder. The [56 short axiom reports](../results/lean.txt)
-cover the default Lean build and three reduced replays.
+the centered remainder. The [58 short axiom reports](../results/lean.txt)
+cover twelve default declarations and 46 reports from three reduced
+replays. The two new reports concern compact prime budgets. The journal
+replayed the v1 default targets. Its check does not cover the reduced
+imports.
 
 The [full results](../PROOFS.md#full-checks-at-the-cited-upstream-revision)
 distinguish the successful compact replacement from the separate
