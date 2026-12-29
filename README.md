@@ -1,6 +1,6 @@
 # Selected-rank determinant verification
 
-[Read the paper (PDF)](paper/selected-rank.pdf) · [Plain-English guide](paper/README.md) · [LaTeX source](paper/selected-rank.tex) · [References](paper/references.bib) · [Proof guide](PROOFS.md)
+[certXiv v2](https://certxiv.org/abs/certxiv:2612.00210v2) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00210v2.pdf) · [BibTeX](https://certxiv.org/cite/certxiv:2612.00210v2.bib) · [Plain-English guide](paper/README.md) · [Proof guide](PROOFS.md)
 
 **Start with the [ordered sieve and category equation](paper/README.md#start-with-the-ordered-sieve).**
 Row 3 points to 6, 9 and 12. Row 2 already reached 6 and 12, so only 9
@@ -51,11 +51,17 @@ The stronger selection argument is optional.
 
 ## Which edition was checked?
 
-The [published v1](https://certxiv.org/abs/certxiv:2612.00210v1) and the
-[proof guide](PROOFS.md#article-and-code-versions) identify the code
-used in the journal replay. The new proof that compact prime charges
-are nonnegative belongs to the reduced compact check. It leaves the
-journal targets and full builds unchanged.
+For v2, certXiv [verified 13 default Lean declarations](https://certxiv.org/objects/verifications/job-dc9a3823da0c/RY7567ZNGNL3IR75FYW5UBJFMB/report.json)
+at [`88e13c0cb409`](https://github.com/kummahiih/grh-lean-selected-rank/tree/88e13c0cb40978f302c156e7c3e4bb2a5b9607fe).
+For [v1](https://certxiv.org/abs/certxiv:2612.00210v1), certXiv
+[verified 12](https://certxiv.org/objects/verifications/job-cbaf8588b021/A7BRJZXH3IQZGY2TYJHHPKS5Z2/report.json)
+at [`e38634f2af87`](https://github.com/kummahiih/grh-lean-selected-rank/tree/e38634f2af87e9525de9690fab08334c81bb32b2).
+Both received TCB-0. The [version table](PROOFS.md#article-and-code-versions)
+links each edition to the code it cites and the revision certXiv checked.
+
+The [updated manuscript](paper/selected-rank.pdf) records the successful
+readable build listed as pending on page 13 of the published v2 PDF.
+See the [updated LaTeX](paper/selected-rank.tex) and [references](paper/references.bib).
 
 ## What a default build checks
 
