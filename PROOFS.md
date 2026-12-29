@@ -45,6 +45,22 @@ At infinity the two diagonal estimates use $\sigma$ and $c\sigma c$.
 The [compact proof of the conjugate bound](proofs/CompactBound.lean#L10-L23)
 shows why the uniformity matters.
 
+### Why the compact charge is nonnegative at a prime
+
+The original compact certificate bounds every finite subsum of a sequence
+on the natural numbers. At each prime choose an embedding and twist one.
+An integral clearing matrix has integral determinant, so its local norm is
+at most one. Since the exponential of the negative charge is at most that
+norm, the charge is nonnegative. Now take the finite sums over prime sets.
+For the converse, extend a prime budget by zero. Every finite sum reduces
+to a sum over the primes in that set, and all clearing witnesses are retained.
+
+[CompactBudget](proofs/CompactBudget.lean) checks both steps with
+`prime_budget_nonneg` and `index_iff_prime_budget`. The latter uses
+`levelNorm 1 = 1` and constructs the embedding. It makes no sign claim
+at nonprimes. This is a reduced replay. The full compact replacement
+already works with the original certificate.
+
 ## From the category equation to the sum over primes
 
 [Sieve.lean](proofs/Sieve.lean) gives five theorems with ordinary Mathlib
@@ -145,11 +161,11 @@ The [recorded transcript](results/lean.txt) uses Lean 4.35.0.
 | Scalars | [7](results/lean.txt#L14-L20) | Real inequalities over Mathlib |
 | Sieve | [5](results/lean.txt#L21-L25) | Flat set equation, finite sums and translation of a kernel |
 | Readable | [27](results/lean.txt#L28-L66) | [Reduced imports](proofs/check-readable.sh) including the height, Gram and twisted lattice proofs |
-| Compact | [14](results/lean.txt#L68-L92) | [Reduced imports](proofs/check-determinant.sh) including `HeightLe.nonneg` and `one_determinant` |
-| Compact selection | [3](results/lean.txt#L94-L99) | [Reduced imports](proofs/check-reserve.sh) including the original and strengthened selection lemmas |
+| Compact | [16](results/lean.txt#L68-L95) | [Reduced imports](proofs/check-determinant.sh) including `HeightLe.nonneg` and `one_determinant` |
+| Compact selection | [3](results/lean.txt#L97-L102) | [Reduced imports](proofs/check-reserve.sh) including the original and strengthened selection lemmas |
 
 The [axiom checker](scripts/check-axioms.py) accepts only `propext`,
-`Classical.choice` and `Quot.sound`. The 56 reports leave every
+`Classical.choice` and `Quot.sound`. The 58 reports leave every
 hypothesis in the theorem statements in force.
 
 The [full workflow](.github/workflows/full.yml) tests three separate
@@ -158,8 +174,32 @@ and [builds through Main](scripts/full.sh), checking the modified
 argument and five public conclusions. The [application job](scripts/application.sh)
 runs [check-full.sh](proofs/check-full.sh) with `--application` on the
 unmodified readable import graph to check [Poincare](proofs/Poincare.lean).
-Each integration requires its own successful job. The 56 reports cover
+Each integration requires its own successful job. The 58 reports cover
 only the short checks.
+
+### Article and code versions
+
+The [v1 article](https://certxiv.org/abs/certxiv:2612.00210v1) links to
+`725798693d7997cc67951f0f37ce80d632d160c8`. The journal replayed
+`e38634f2af87e9525de9690fab08334c81bb32b2`. Only paper files differ.
+The default target list is SelectedRank, Sharpness, Bounds and Sieve.
+The 12 default results are distinct from the reduced checks and full jobs.
+The [new prime-budget proof](proofs/CompactBudget.lean) at
+`0d5b3ba4a3f88f1eabcf90f16ba823e0e358bcb9` adds two reduced reports.
+The default build, Python checks and full integration inputs are unchanged.
+
+To compare the evidence, run these commands in a clone with full history.
+
+```bash
+git diff --name-status 725798693d79 e38634f2af87
+git diff --name-status 60678d248a97 e38634f2af87 -- proofs upstream-patches scripts .github
+git diff --name-status e38634f2af87 0d5b3ba4a3f8
+```
+
+All previously present Lean files survive unchanged from the first integration.
+The compact build uses SelectedRank, CompactFloor and CompactIndex. The
+readable application uses RelativeIndex, Untwisted and Poincare. The readable
+replacement uses SelectedRank and Untwisted with a modified patch.
 
 ### Full checks at the cited upstream revision
 
@@ -171,7 +211,7 @@ Two passed. Each row describes exactly what its own log establishes.
 | --- | --- | --- |
 | [Compact replacement](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074225789) | Passed | Built the edited project through `Main`, replayed the selected modules and checked eleven axiom reports. They include `star_inequality` and the five public conclusions. The patch deletes `Data.abs_mainHeight_add_remainder_le`. |
 | [Readable application](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074226312) | Passed | Built the unmodified upstream dependencies used by the Poincaré argument, then replayed the application and checked six reports, including `New.Data.selected_inequality`. This is the optional relative selection proof. |
-| [Readable replacement](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074226229) | Failed on the earlier patch | The proof of admissibility of twist one stopped at a coprimality goal in `MainInequality.lean`. The current patch explicitly unfolds `TameChar.normQ` as in the passing application. A new complete build is needed to certify the replacement. |
+| [Readable replacement](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52396594894/job/162074226229) | Failed on the earlier patch | The proof of admissibility of twist one stopped at a coprimality goal in `MainInequality.lean`. The current patch explicitly unfolds `TameChar.normQ` as in the passing application. See the [new full job at e38634f](https://github.com/kummahiih/grh-lean-selected-rank/actions/runs/52420306473/job/162154278021) for the revised patch. |
 
 The full compact inputs and readable application inputs are unchanged
 since that run. The two passing jobs are independent of the change to
